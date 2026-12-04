@@ -1,18 +1,18 @@
-# 1-minute Loom script (about 150 words)
+# 1-minute Loom script (about 160 words)
 
-**[0:00, national map, Endocrinology]**
-"Hospitals have to decide which specialists to recruit and where. We found that smoking, high blood pressure, inactivity and lack of insurance explain about nine in ten of the differences between counties in heart disease, COPD and diabetes."
+**[0:00, top of the page, national map, Endocrinology]**
+"Hospitals have to decide which specialists to recruit and where. We estimate how many specialists every US county needs from its disease rates, then count who is actually there. 435 counties need an endocrinologist and have none who bills Medicare."
 
-**[0:12, still national]**
-"We turn those rates into how many specialists each county needs, then count who's actually there. 435 counties need an endocrinologist and have none."
-
-**[0:22, click Idaho, then a red county]**
+**[0:15, click Idaho, then a dark county]**
 "Click any county and you see its gap and what's driving it."
 
-**[0:32, click 'In 5 years', switch to Cardiology]**
-"Need barely changes year to year; we tested that. Supply does. One in three cardiologists is likely to retire by 2031. This is the gap you can see coming."
+**[0:22, click 'Retirements + patients growing', switch to Cardiology]**
+"Then we look five years out. Retirements deepen today's gaps. Patient growth, from people aging and moving, lands somewhere else. We tested that forecast against real Medicare enrollment: 22% less error than the best trend."
 
-**[0:45, scroll to 'How we know']**
-"We validated on states the model never saw and against real Medicare billing data, and we show where it's weak. Everything is public data, free and reproducible."
+**[0:38, scroll to the double squeeze, click Clark County]**
+"These counties get both: more patients and a third of their cardiologists retiring."
 
-Before recording, click through the live page and swap in a county whose numbers you like.
+**[0:46, scroll to 'How to fix it', Idaho psychiatry]**
+"And we show the fix: which medical schools' graduates already choose your state. University of Washington psychiatrists pick Idaho at 16 times the national rate. Everything is public data, and we show what didn't work."
+
+Before recording, click through the live page once.

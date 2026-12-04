@@ -1,0 +1,555 @@
+{
+ "meta": {
+  "title": "Factors that add signal to Medicare patient growth beyond aging and migration",
+  "start_year": 2019,
+  "end_year": 2024,
+  "replication_start_year": 2015,
+  "held_out": "20 rounds, each holding out 10 randomly drawn whole states (seeded)",
+  "controls_full": [
+   "ma_pen",
+   "density_log",
+   "poverty"
+  ],
+  "controls_noma": [
+   "density_log",
+   "poverty"
+  ],
+  "keep_rule": "held-out MAE must beat intercept-only by 2%, and beat controls-only by 1% after adding the factor; replicated for 2015->2020 where available",
+  "closures_2015_2019_pos": 283,
+  "closures_2015_2019_sheps": 65,
+  "closures_2015_2019_sheps_name_matches": 33
+ },
+ "target": {
+  "name": "Change in Original Medicare beneficiaries with an E&M visit, 2019->2024, minus cohort-model growth (percentage points)",
+  "years": [
+   2019,
+   2024
+  ],
+  "source": "CMS Medicare Geographic Variation public use file (2014-2024), county rows, all ages"
+ },
+ "factors": [
+  {
+   "name": "air_unhealthy_day_share",
+   "specialty": "Pulmonology, cardiology",
+   "hypothesis": "Counties with more unhealthy air days (wildfire smoke, ozone, PM2.5) see faster growth in lung and heart patients.",
+   "source_url": "https://aqs.epa.gov/aqsweb/airdata/annual_aqi_by_county_2019.zip (and _2015 for replication)",
+   "n_counties": 984,
+   "corr": 0.0728,
+   "corr_after_controls": 0.1128,
+   "err_base": 8.1678,
+   "err_with": 8.2067,
+   "err_ctrl": 6.9889,
+   "err_ctrl_factor": 6.9495,
+   "err_ctrl_noma": 7.4146,
+   "err_ctrl_factor_noma": 7.4212,
+   "verdict": "drop",
+   "replication": {
+    "period": "2015->2020",
+    "n_counties": 1008,
+    "corr": 0.0954,
+    "corr_after_controls": 0.0803,
+    "err_ctrl": 8.1584,
+    "err_ctrl_factor": 8.1613
+   },
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": 0.0914183659000045,
+     "err_ctrl": 7.6053963545938155,
+     "err_ctrl_factor": 7.640226809198116
+    },
+    "resid_er": {
+     "corr": 0.06598306041175052,
+     "err_ctrl": 9.994095238642199,
+     "err_ctrl_factor": 9.93797288331132
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": -0.0094,
+    "corr_after_controls": 0.0028,
+    "err_base": 4.3953,
+    "err_with": 4.4038,
+    "err_ctrl": 3.8196,
+    "err_ctrl_factor": 3.8312,
+    "adds_beyond_controls": false
+   },
+   "note": "Share of days with an AQI reading that were unhealthy or worse. Only 984 counties could be matched to AQI data, so the test covers that subset."
+  },
+  {
+   "name": "industry_mining_share",
+   "specialty": "Pulmonology",
+   "hypothesis": "More mining jobs (occupational dust and fumes exposure) mean faster growth in lung-disease patients.",
+   "source_url": "Census County Business Patterns, cbp19co / cbp15co (naics 21----)",
+   "n_counties": 1339,
+   "corr": -0.0109,
+   "corr_after_controls": -0.067,
+   "err_base": 8.1768,
+   "err_with": 8.2482,
+   "err_ctrl": 6.7314,
+   "err_ctrl_factor": 6.7405,
+   "err_ctrl_noma": 7.1584,
+   "err_ctrl_factor_noma": 7.1653,
+   "verdict": "drop",
+   "replication": {
+    "period": "2015->2020",
+    "n_counties": 2366,
+    "corr": -0.0167,
+    "corr_after_controls": -0.0499,
+    "err_ctrl": 8.1761,
+    "err_ctrl_factor": 8.2606
+   },
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": -0.033203236866074196,
+     "err_ctrl": 7.25395375687232,
+     "err_ctrl_factor": 7.259993668623931
+    },
+    "resid_er": {
+     "corr": 0.009987589490792932,
+     "err_ctrl": 9.079458142418837,
+     "err_ctrl_factor": 9.08311019541756
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": -0.0987,
+    "corr_after_controls": -0.1644,
+    "err_base": 4.6957,
+    "err_with": 4.7094,
+    "err_ctrl": 4.116,
+    "err_ctrl_factor": 4.0861,
+    "adds_beyond_controls": false
+   },
+   "note": "Share of private employment, County Business Patterns, start year."
+  },
+  {
+   "name": "industry_manufacturing_share",
+   "specialty": "Pulmonology, cardiology",
+   "hypothesis": "More manufacturing jobs (occupational exposures) mean faster growth in lung and heart patients.",
+   "source_url": "Census County Business Patterns (naics 31----)",
+   "n_counties": 2845,
+   "corr": -0.1814,
+   "corr_after_controls": -0.1855,
+   "err_base": 8.5353,
+   "err_with": 8.4464,
+   "err_ctrl": 6.7633,
+   "err_ctrl_factor": 6.6214,
+   "err_ctrl_noma": 7.2192,
+   "err_ctrl_factor_noma": 7.0659,
+   "verdict": "drop",
+   "replication": {
+    "period": "2015->2020",
+    "n_counties": 2973,
+    "corr": -0.085,
+    "corr_after_controls": -0.0962,
+    "err_ctrl": 8.4751,
+    "err_ctrl_factor": 8.4874
+   },
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": -0.1315281863152326,
+     "err_ctrl": 7.272466438062884,
+     "err_ctrl_factor": 7.226447459178143
+    },
+    "resid_er": {
+     "corr": -0.15432322487684785,
+     "err_ctrl": 9.495666659136932,
+     "err_ctrl_factor": 9.353197653678912
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": -0.0675,
+    "corr_after_controls": -0.0479,
+    "err_base": 4.693,
+    "err_with": 4.6768,
+    "err_ctrl": 4.0556,
+    "err_ctrl_factor": 4.0462,
+    "adds_beyond_controls": false
+   },
+   "note": "Share of private employment, County Business Patterns, start year."
+  },
+  {
+   "name": "industry_ag_support_share",
+   "specialty": "Pulmonology",
+   "hypothesis": "More agricultural-support jobs (pesticide, dust exposure) mean faster growth in lung-disease patients.",
+   "source_url": "Census County Business Patterns (naics 115///)",
+   "n_counties": 1173,
+   "corr": -0.0426,
+   "corr_after_controls": 0.0102,
+   "err_base": 8.4792,
+   "err_with": 8.4969,
+   "err_ctrl": 6.6037,
+   "err_ctrl_factor": 6.6129,
+   "err_ctrl_noma": 7.1077,
+   "err_ctrl_factor_noma": 7.1145,
+   "verdict": "drop",
+   "replication": {
+    "period": "2015->2020",
+    "n_counties": 2220,
+    "corr": -0.0052,
+    "corr_after_controls": 0.0022,
+    "err_ctrl": 8.8228,
+    "err_ctrl_factor": 8.8317
+   },
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": 0.005702276385230815,
+     "err_ctrl": 7.112885578437797,
+     "err_ctrl_factor": 7.124349619956437
+    },
+    "resid_er": {
+     "corr": -0.0014724789101451903,
+     "err_ctrl": 8.990716977834534,
+     "err_ctrl_factor": 8.991759213198742
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": -0.0637,
+    "corr_after_controls": -0.0506,
+    "err_base": 4.4836,
+    "err_with": 4.4834,
+    "err_ctrl": 3.8178,
+    "err_ctrl_factor": 3.8186,
+    "adds_beyond_controls": false
+   },
+   "note": "Share of private employment, County Business Patterns, start year."
+  },
+  {
+   "name": "industry_construction_share",
+   "specialty": "Cardiology, primary care",
+   "hypothesis": "More construction jobs (physically demanding, injury and heavy exposure) mean faster growth in heart patients.",
+   "source_url": "Census County Business Patterns (naics 23----)",
+   "n_counties": 3005,
+   "corr": 0.0138,
+   "corr_after_controls": -0.0874,
+   "err_base": 8.7814,
+   "err_with": 8.7889,
+   "err_ctrl": 6.9702,
+   "err_ctrl_factor": 6.9427,
+   "err_ctrl_noma": 7.452,
+   "err_ctrl_factor_noma": 7.4045,
+   "verdict": "drop",
+   "replication": {
+    "period": "2015->2020",
+    "n_counties": 3008,
+    "corr": 0.0967,
+    "corr_after_controls": -0.0211,
+    "err_ctrl": 8.4857,
+    "err_ctrl_factor": 8.4974
+   },
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": -0.02496320779210713,
+     "err_ctrl": 7.64430663078784,
+     "err_ctrl_factor": 7.627114272336899
+    },
+    "resid_er": {
+     "corr": 0.022284085435493088,
+     "err_ctrl": 9.73322242382374,
+     "err_ctrl_factor": 9.687609583146411
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": -0.016,
+    "corr_after_controls": -0.0961,
+    "err_base": 4.8687,
+    "err_with": 4.8778,
+    "err_ctrl": 4.2422,
+    "err_ctrl_factor": 4.2434,
+    "adds_beyond_controls": false
+   },
+   "note": "Share of private employment, County Business Patterns, start year."
+  },
+  {
+   "name": "job_growth_5y",
+   "specialty": "All (working-age in-migration)",
+   "hypothesis": "Faster job growth over the prior five years draws working-age people in, adding patients later.",
+   "source_url": "Census County Business Patterns, 2014 and 2019 county files",
+   "n_counties": 3019,
+   "corr": -0.0255,
+   "corr_after_controls": -0.0529,
+   "err_base": 8.7949,
+   "err_with": 8.8137,
+   "err_ctrl": 6.9529,
+   "err_ctrl_factor": 6.9327,
+   "err_ctrl_noma": 7.4111,
+   "err_ctrl_factor_noma": 7.3831,
+   "verdict": "drop",
+   "replication": null,
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": -0.011317166635879547,
+     "err_ctrl": 7.611011884465403,
+     "err_ctrl_factor": 7.605725683652265
+    },
+    "resid_er": {
+     "corr": -0.04095930380355873,
+     "err_ctrl": 9.753173364030305,
+     "err_ctrl_factor": 9.74172976653944
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": 0.0141,
+    "corr_after_controls": -0.0132,
+    "err_base": 4.9071,
+    "err_with": 4.9169,
+    "err_ctrl": 4.2527,
+    "err_ctrl_factor": 4.2533,
+    "adds_beyond_controls": false
+   },
+   "note": "Employment growth over the five years before the start year."
+  },
+  {
+   "name": "hospital_closures_neighbours_5y",
+   "specialty": "Hospital-based specialties (general, cardiology)",
+   "hypothesis": "Hospital closures in neighbouring counties over the prior five years push patients into this county, so patient growth rises here.",
+   "source_url": "CMS Provider of Services (POS_OTHER_DEC14, POS_OTHER_DEC19); Census county adjacency file",
+   "n_counties": 3037,
+   "corr": -0.0375,
+   "corr_after_controls": 0.0236,
+   "err_base": 8.8307,
+   "err_with": 8.8469,
+   "err_ctrl": 6.9814,
+   "err_ctrl_factor": 6.9883,
+   "err_ctrl_noma": 7.4501,
+   "err_ctrl_factor_noma": 7.4605,
+   "verdict": "drop",
+   "replication": null,
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": -0.011118509659644586,
+     "err_ctrl": 7.652414558746323,
+     "err_ctrl_factor": 7.66060967659118
+    },
+    "resid_er": {
+     "corr": -0.06932519226587637,
+     "err_ctrl": 9.764473530245471,
+     "err_ctrl_factor": 9.780596215394647
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": -0.0404,
+    "corr_after_controls": -0.0139,
+    "err_base": 4.9288,
+    "err_with": 4.9382,
+    "err_ctrl": 4.2749,
+    "err_ctrl_factor": 4.2789,
+    "adds_beyond_controls": false
+   },
+   "note": "Closures are voluntary terminations (POS code 01) of hospitals open in 2014. The definition is broader than the Sheps rural list (283 vs 65 names)."
+  },
+  {
+   "name": "hospital_closures_own_5y",
+   "specialty": "Hospital-based specialties",
+   "hypothesis": "Hospital closures inside this county over the prior five years raise patient growth here.",
+   "source_url": "CMS Provider of Services (POS_OTHER_DEC14, POS_OTHER_DEC19)",
+   "n_counties": 3037,
+   "corr": -0.0079,
+   "corr_after_controls": 0.0849,
+   "err_base": 8.8307,
+   "err_with": 8.836,
+   "err_ctrl": 6.9814,
+   "err_ctrl_factor": 6.963,
+   "err_ctrl_noma": 7.4501,
+   "err_ctrl_factor_noma": 7.4317,
+   "verdict": "drop",
+   "replication": null,
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": 0.004502626573774865,
+     "err_ctrl": 7.652414558746323,
+     "err_ctrl_factor": 7.63850217608611
+    },
+    "resid_er": {
+     "corr": -0.039493542831783676,
+     "err_ctrl": 9.764473530245471,
+     "err_ctrl_factor": 9.729505911087301
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": -0.0455,
+    "corr_after_controls": -0.0002,
+    "err_base": 4.9288,
+    "err_with": 4.9289,
+    "err_ctrl": 4.2749,
+    "err_ctrl_factor": 4.2799,
+    "adds_beyond_controls": false
+   },
+   "note": "Same closure definition as the neighbour factor, counted in the county itself."
+  },
+  {
+   "name": "dialysis_stations_per_100k",
+   "specialty": "Nephrology",
+   "hypothesis": "Counties with more dialysis stations per resident have faster growth in kidney patients.",
+   "source_url": "CMS Medicare Dialysis Facility reports (dfr_data_2014, dfr_data_2019) matched to POS provider numbers",
+   "n_counties": 1817,
+   "corr": -0.2494,
+   "corr_after_controls": -0.0301,
+   "err_base": 8.1044,
+   "err_with": 7.769,
+   "err_ctrl": 6.6566,
+   "err_ctrl_factor": 6.6615,
+   "err_ctrl_noma": 6.9999,
+   "err_ctrl_factor_noma": 7.028,
+   "verdict": "drop",
+   "replication": null,
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": -0.211275914756299,
+     "err_ctrl": 6.965466478109308,
+     "err_ctrl_factor": 6.970767898842113
+    },
+    "resid_er": {
+     "corr": -0.2672304154187376,
+     "err_ctrl": 8.936017831410895,
+     "err_ctrl_factor": 8.915000653475563
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": -0.1304,
+    "corr_after_controls": 0.0693,
+    "err_base": 4.4671,
+    "err_with": 4.3985,
+    "err_ctrl": 3.8539,
+    "err_ctrl_factor": 3.8997,
+    "adds_beyond_controls": false
+   },
+   "note": "Dialysis stations from DFR, matched to POS category 09 provider numbers, per 100k start-year population."
+  },
+  {
+   "name": "dialysis_stations_added_5y_per_100k",
+   "specialty": "Nephrology",
+   "hypothesis": "Dialysis stations added in the prior five years lead to faster growth in kidney patients.",
+   "source_url": "CMS Medicare Dialysis Facility reports (dfr_data_2014, dfr_data_2019)",
+   "n_counties": 1843,
+   "corr": 0.0086,
+   "corr_after_controls": -0.0021,
+   "err_base": 8.1601,
+   "err_with": 8.1763,
+   "err_ctrl": 6.6969,
+   "err_ctrl_factor": 6.713,
+   "err_ctrl_noma": 7.0437,
+   "err_ctrl_factor_noma": 7.0595,
+   "verdict": "drop",
+   "replication": null,
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": 0.010989331633051208,
+     "err_ctrl": 7.000213354512184,
+     "err_ctrl_factor": 7.022882832565526
+    },
+    "resid_er": {
+     "corr": -0.016799798909309202,
+     "err_ctrl": 9.006314563374849,
+     "err_ctrl_factor": 9.022674961372408
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": 0.0,
+    "corr_after_controls": -0.0076,
+    "err_base": 4.4993,
+    "err_with": 4.5052,
+    "err_ctrl": 3.8823,
+    "err_ctrl_factor": 3.8853,
+    "adds_beyond_controls": false
+   },
+   "note": "Stations added between 2014 and 2019 per 100k. Matching uses 6-digit CMS provider numbers."
+  },
+  {
+   "name": "drug_poisoning_death_rate",
+   "specialty": "Psychiatry, depression care",
+   "hypothesis": "Higher drug poisoning death rates signal more untreated mental illness, so psychiatry patient counts grow faster.",
+   "source_url": "data.cdc.gov NCHS Drug Poisoning Mortality by County (rpvx-m2md, model-based)",
+   "n_counties": 3035,
+   "corr": -0.2414,
+   "corr_after_controls": -0.0943,
+   "err_base": 8.8197,
+   "err_with": 8.7183,
+   "err_ctrl": 6.9797,
+   "err_ctrl_factor": 6.9634,
+   "err_ctrl_noma": 7.3943,
+   "err_ctrl_factor_noma": 7.3832,
+   "verdict": "drop",
+   "replication": {
+    "period": "2015->2020",
+    "n_counties": 3007,
+    "corr": -0.2084,
+    "corr_after_controls": -0.1006,
+    "err_ctrl": 8.4918,
+    "err_ctrl_factor": 8.542
+   },
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": -0.16443950366617074,
+     "err_ctrl": 7.657040588323179,
+     "err_ctrl_factor": 7.656655940492493
+    },
+    "resid_er": {
+     "corr": -0.26228501866709014,
+     "err_ctrl": 9.771535188618673,
+     "err_ctrl_factor": 9.735250369693143
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": -0.1891,
+    "corr_after_controls": -0.0782,
+    "err_base": 4.9253,
+    "err_with": 4.9571,
+    "err_ctrl": 4.275,
+    "err_ctrl_factor": 4.2915,
+    "adds_beyond_controls": false
+   },
+   "note": "CDC model-based county rate (rpvx-m2md). Pre-2020 CDC VSRR county files were not downloaded."
+  },
+  {
+   "name": "veterans_per_1000",
+   "specialty": "Cardiology, pulmonology, psychiatry",
+   "hypothesis": "A higher veteran share raises heart, lung and psychiatric patient growth as veterans age.",
+   "source_url": "VA VetPop2023 county table 9L (9/30/2023 counts), start-year population",
+   "n_counties": 3041,
+   "corr": 0.1085,
+   "corr_after_controls": 0.0188,
+   "err_base": 8.8344,
+   "err_with": 8.8212,
+   "err_ctrl": 7.001,
+   "err_ctrl_factor": 7.0181,
+   "err_ctrl_noma": 7.4729,
+   "err_ctrl_factor_noma": 7.4907,
+   "verdict": "drop",
+   "replication": null,
+   "secondary_targets": {
+    "resid_ip": {
+     "corr": 0.06711317334341227,
+     "err_ctrl": 7.684147492241943,
+     "err_ctrl_factor": 7.699795928918787
+    },
+    "resid_er": {
+     "corr": 0.08587584584435709,
+     "err_ctrl": 9.777310757412334,
+     "err_ctrl_factor": 9.812411620526374
+    }
+   },
+   "sensitivity_adjusted_target": {
+    "target": "E&M users per FFS beneficiary, scaled to all Medicare (sensitivity, not pre-declared)",
+    "corr": 0.2139,
+    "corr_after_controls": 0.1625,
+    "err_base": 4.9295,
+    "err_with": 4.8377,
+    "err_ctrl": 4.2744,
+    "err_ctrl_factor": 4.2382,
+    "adds_beyond_controls": false
+   },
+   "note": "VetPop counts are dated 9/30/2023 and divided by the start-year population, so this is not a start-year measure. No ACS API key was available for an alternative."
+  }
+ ],
+ "county_signals": {}
+}

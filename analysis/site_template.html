@@ -86,7 +86,9 @@ select:hover{border-color:#B9B3A9}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(60,40,20,.08),0 0 0 1px rgba(60,40,20,.04)}
 .seg button:active,.btn:active,.rowb:active{transform:scale(.98)}
-.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:13.5px;color:var(--mute);margin-left:auto;min-height:40px}
+.crumb{display:flex;flex:1 1 220px;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:2px;font-size:13.5px;color:var(--mute);min-width:0;min-height:40px;white-space:nowrap}
+.crumb button,.crumb .sep{flex-shrink:0}
+.crumb b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .crumb button{font:inherit;color:var(--ink2);background:none;border:0;padding:6px 6px;border-radius:6px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;transition:background .2s var(--ease)}
 .crumb button:hover{background:var(--tray);color:var(--ink)}
 .crumb b{font-weight:500;color:var(--ink);padding:6px}
@@ -112,7 +114,12 @@ select:hover{border-color:#B9B3A9}
 .tip .num{color:#E3AE8C}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
 .lt{font-size:12.5px;color:var(--mute)}
-#leg{width:100%;max-width:420px;height:auto;display:block}
+#leg{width:100%;max-width:306px;height:auto;display:block}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute)}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i{display:inline-block;width:18px;height:10px;border-radius:1px}
+.keys .k0{background:#0a0a0a}
+.keys .kh{background:repeating-linear-gradient(45deg,#CFCAC2 0 1.5px,#F4F2EE 1.5px 5px)}
 #leg text{fill:var(--mute);font:11px var(--mono)}
 #leg .tk{stroke:var(--line2);stroke-width:1}
 .cap{font-size:12.5px;color:var(--mute);margin:10px 0 0;max-width:72ch}
@@ -145,6 +152,7 @@ tr.on td:first-child{font-weight:600}
 .rowb{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;border:0;border-bottom:1px solid var(--line);background:none;font:inherit;font-size:13.5px;color:var(--ink);text-align:left;cursor:pointer;transition:padding .3s var(--ease),background .2s var(--ease),transform .15s var(--ease)}
 .rowb:hover{padding-left:6px;background:linear-gradient(90deg,var(--bg),transparent)}
 .rowb .x{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap}
+#sqList .rowb .x{white-space:normal;text-align:right}
 .row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:13.5px}
 .row .x{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:500;white-space:nowrap;font-size:12.5px}
 .row .m{color:var(--mute)}
@@ -165,7 +173,7 @@ tr.on td:first-child{font-weight:600}
 .err{color:var(--acc);padding:20px 0}
 .sel-co{width:100%;margin-top:4px}
 
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
+.two{display:grid;align-items:start;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2.4vw,28px)}
 .two.solo{grid-template-columns:minmax(0,1fr)}
 .blk{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:clamp(20px,2.6vw,36px)}
 .blk h3{font:400 26px/1.15 var(--serif);letter-spacing:-.02em;margin:0 0 6px}
@@ -206,6 +214,38 @@ tr.on td:first-child{font-weight:600}
 .meth li b{color:var(--ink);font-weight:600;display:block;margin-bottom:2px}
 .meth p{font-size:14.5px;color:var(--ink2);max-width:62ch;margin:0 0 12px}
 .src{font-size:13px;color:var(--mute)}
+.meth2{margin-top:clamp(36px,5vw,64px)}
+.meth .note{max-width:62ch}
+.fc{font-size:13px}
+.fc th{text-align:left;padding:8px 10px 8px 0}
+.fc td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line);color:var(--ink2)}
+.fc td:first-child{color:var(--ink);max-width:30ch}
+.fc td small{display:block;color:var(--mute);font:400 12px/1.4 var(--sans);margin-top:2px}
+.fc td:first-child{width:44%}
+.meth.meth2{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}
+.fc .num{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap}
+.fc tr.lost .num{color:var(--mute)}
+.dropped li b{display:inline;margin:0 4px 0 0}
+.sharper{margin-top:clamp(36px,5vw,64px);padding-top:clamp(20px,2.4vw,28px);border-top:1px solid var(--ink)}
+.sharper h3{font:400 clamp(24px,2.6vw,30px)/1.15 var(--serif);letter-spacing:-.02em;margin:0 0 6px}
+.sharper .note{font-size:14px;color:var(--ink2);margin-bottom:18px}
+.sh-g{margin:0}
+.sh-g>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(16px,4vw,64px);padding:14px 0;border-top:1px solid var(--line)}
+.sh-g .sh-h{font-size:12px;font-weight:600;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;border-top:0;padding-top:0}
+.sh-g dt{font-size:14.5px;font-weight:600;color:var(--ink)}
+.sh-g dd{margin:0;font-size:14.5px;color:var(--ink2);max-width:58ch}
+.squeeze{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(20px,4vw,64px);margin-top:clamp(20px,2.4vw,28px);padding:clamp(20px,2.6vw,36px);background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.squeeze h3{font:400 clamp(26px,3vw,36px)/1.12 var(--serif);letter-spacing:-.025em;margin:0 0 12px;text-wrap:balance}
+.squeeze h3 em{font-style:italic;color:var(--acc)}
+.squeeze p{font-size:14.5px;color:var(--ink2);margin:0;max-width:56ch}
+.squeeze .hd{margin-top:0}
+.known{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);margin-top:clamp(16px,2vw,24px);padding:0 4px}
+.known p{font-size:13.5px;color:var(--ink2);margin:8px 0 0;max-width:60ch}
+.tag{display:inline-block;border-radius:9999px;padding:3px 10px;font:500 10.5px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.tag-g{background:#EDF3EC;color:#346538}
+.tag-y{background:#FBF3DB;color:#7A5200}
+.strip-g.long dd{font-size:13.5px}
+.strip-g.long dt{font-size:clamp(1.45rem,2.2vw,1.75rem)}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding-top:28px;padding-bottom:44px;margin-top:clamp(56px,7vw,104px);border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
 
 .js .rv{opacity:0;transform:translateY(16px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
@@ -216,20 +256,28 @@ tr.on td:first-child{font-weight:600}
   .grid{grid-template-columns:minmax(0,1fr)}
   .mapcol{position:static}
   .panel{border-left:0;padding-left:0;border-top:1px solid var(--line);padding-top:20px}
+  .bar .fld{flex:1 1 180px}
+  .bar select{width:100%}
+  .bar .fld:has(.seg){flex-basis:100%}
+  .seg{width:100%}
+  .seg button{flex:1 1 0}
 }
 @media (max-width:767px){
-  .hero,.chap-hd,.feature,.two,.meth{grid-template-columns:minmax(0,1fr)}
+  .hero,.chap-hd,.feature,.two,.meth,.meth.meth2,.squeeze,.known,.sh-g>div{grid-template-columns:minmax(0,1fr)}
+  .sh-g>div{gap:4px}.sh-g .sh-h{display:none}
   .hero{align-items:start}
   .strip-g{grid-template-columns:repeat(2,minmax(0,1fr))}
   .strip-g>div{margin-right:16px;padding-right:16px}
   .strip-g>div:nth-child(2n){border-right:0;margin-right:0;padding-right:0}
+  .strip-g.long{grid-template-columns:minmax(0,1fr)}
+  .strip-g.long>div{border-right:0;margin-right:0;padding-right:0;padding-bottom:16px;border-bottom:1px solid var(--line)}
   .mast nav a:not(.keep){display:none}
   .bar{gap:12px}
   .bar .fld{flex:1 1 140px}
   .bar select{width:100%}
   .seg{width:100%}
   .seg button{flex:1 1 0;padding:8px 6px;font-size:12.5px}
-  .crumb{margin-left:0;width:100%;min-height:0}
+  .crumb{flex-basis:100%;justify-content:flex-start;min-height:0}
   .barrow{grid-template-columns:minmax(0,118px) minmax(0,1fr) 46px;gap:10px}
   .stat-v .pc{font-size:38px}
 }
@@ -251,7 +299,7 @@ tr.on td:first-child{font-weight:600}
 <section class="hero wrapx" aria-labelledby="h1">
   <div class="rv">
     <span class="eyebrow">Every US county, seven specialties</span>
-    <h1 id="h1"><em>435</em> US counties need an endocrinologist and have none. <span class="h1b">36 million adults live in them.</span></h1>
+    <h1 id="h1"><em>435</em> US counties need an endocrinologist and have none who bills Medicare. <span class="h1b">36 million adults live in them.</span></h1>
   </div>
   <div class="rv">
     <p class="lede">We estimate how many specialists each county needs from its disease rates, count the Medicare clinicians who actually practice there, then look five years ahead. The result is something a hospital recruiter or a state health office can act on.</p>
@@ -271,7 +319,7 @@ tr.on td:first-child{font-weight:600}
 <section id="today" class="chap wrapx" aria-labelledby="h-today">
   <div class="chap-hd rv">
     <div><span class="eyebrow">01 &middot; Today</span><h2 id="h-today">Where care is short</h2></div>
-    <p>Each area is colored by how many specialists it has as a share of how many its disease rates call for. Darker means further short. Pick a specialty, click a state, then a county to see what drives its need.</p>
+    <p>Each area is colored by how many specialists it has as a share of how many its disease rates call for. Darker means further short; black means none at all. Pick a specialty, click a state, then a county to see what drives its need.</p>
   </div>
   <div id="explore" class="tray rv" tabindex="-1">
     <div class="core">
@@ -280,8 +328,8 @@ tr.on td:first-child{font-weight:600}
         <label class="fld"><span>State</span><select id="stSel"><option value="">All states</option></select></label>
         <div class="fld"><span id="segL">Time frame</span><div class="seg" id="segT" role="group" aria-labelledby="segL">
           <button id="mToday" type="button" aria-pressed="true">Today</button>
-          <button id="mNext" type="button" aria-pressed="false" aria-label="In 5 years: retirements">Retirements by 2031</button>
-          <button id="mGrow" type="button" aria-pressed="false" aria-label="Need in 5 years: patients growing and retirements" hidden>Retirements + patients growing</button>
+          <button id="mNext" type="button" aria-pressed="false">Retirements by 2031</button>
+          <button id="mGrow" type="button" aria-pressed="false" hidden>Retirements + patients growing</button>
         </div></div>
         <nav id="crumb" class="crumb" aria-label="Location"></nav>
       </div>
@@ -289,7 +337,7 @@ tr.on td:first-child{font-weight:600}
       <div class="grid">
         <div class="mapcol">
           <div class="wrap" id="wrap"><svg id="map" role="img" aria-label="Map of specialist supply as a share of estimated need"></svg><div id="tip" class="tip" hidden></div></div>
-          <div class="legend"><span class="lt">Supply as a share of estimated need</span><svg id="leg" viewBox="0 0 420 34" aria-hidden="true"></svg></div>
+          <div class="legend"><span class="lt">Supply as a share of estimated need (black = no Medicare-enrolled specialists)</span><svg id="leg" viewBox="0 0 306 34" aria-hidden="true"></svg><div class="keys"><span><i class="k0"></i>None</span><span><i class="kh"></i>Needs less than one, or no data</span></div></div>
           <p class="cap">Need = adults with the related condition &times; the national average of specialists per patient. Supply = Medicare-enrolled clinicians. A county with none may be served by a neighbor.</p>
         </div>
         <aside id="panel" class="panel" aria-live="polite"></aside>
@@ -315,6 +363,20 @@ tr.on td:first-child{font-weight:600}
       <div class="bars" id="growBars"></div>
       <div id="growTop"></div>
     </div>
+  </div>
+  <div class="squeeze rv" id="squeeze" hidden>
+    <div class="sq-l">
+      <h3 id="sqTitle"></h3>
+      <p id="sqP"></p>
+    </div>
+    <div class="sq-r">
+      <div class="hd">Largest of them<small>click one to see it on the map</small></div>
+      <div id="sqList"></div>
+    </div>
+  </div>
+  <div class="known rv" id="known" hidden>
+    <div><span class="tag tag-g">Measured</span><p id="knownM">The population forecast underneath was backtested against real Medicare enrollment counts. Aging each county forward with its own record of who moves in and out predicted 2020&ndash;2025 growth with 22% less error than the best trend forecast, was closer for 68% of counties, and held up with whole states held out.</p></div>
+    <div><span class="tag tag-y">Derived, not backtested</span><p>Turning people into patients uses national disease rates by age, scaled to each county&rsquo;s current rate. No independent county count of patients by condition exists to test that step against.</p></div>
   </div>
 </section>
 
@@ -357,8 +419,42 @@ tr.on td:first-child{font-weight:600}
     <div>
       <h3>Limits</h3>
       <p>Need uses the national average of specialists per patient, not an ideal; published targets differ. Supply counts Medicare-enrolled clinicians only, so psychiatry gaps are likely overstated because many psychiatrists opt out of Medicare. Patients cross county lines. Kentucky and Pennsylvania use 2022 data; Connecticut&rsquo;s counties changed in 2022, so it shows at state level only. Nephrology need uses diabetes as a proxy.</p>
-      <p class="src">Sources: CDC PLACES (2019&ndash;2023 data years), County Health Rankings 2025, CMS Doctors and Clinicians National Downloadable File (November 2026), CMS Medicare Geographic Variation (2024), Census ZCTA&ndash;county relationship file.</p>
+      <p>The Medicare-only count can miss real clinicians. Idaho has 13 endocrinologists in the Medicare file and 22 in the national provider registry. The registry also keeps some clinicians who have stopped practicing, so the true count is likely between the two. Canyon County, Idaho shows zero Medicare-enrolled endocrinologists; the registry lists one in Nampa.</p>
+      <p id="limX" hidden>Five-year population growth is for adults 18 and over. Where a specialty covers two conditions, such as heart disease and stroke, a person with both is counted twice. Counties close to the national average show no five-year drivers.</p>
+      <p class="src">Sources: CDC PLACES (2019&ndash;2023 data years), County Health Rankings 2025, CMS Doctors and Clinicians National Downloadable File (November 2026), CMS Medicare Geographic Variation (2024), Census ZCTA&ndash;county relationship file<span id="srcX" hidden>, Census population estimates (Vintage 2020 and 2024), CMS Medicare Monthly Enrollment, CDC National Health Interview Survey, Census Building Permits Survey, NPI registry</span>.</p>
     </div>
+  </div>
+  <div class="meth meth2 rv" id="fcBlk" hidden>
+    <div>
+      <h3>Five-year forecast, tested against real Medicare enrollment</h3>
+      <p class="note">Mean error in percentage points of five-year growth, lower is better; R&sup2;, higher is better.</p>
+      <table class="fc" id="fcTab"><thead><tr><th scope="col">Test</th><th scope="col">Our forecast</th><th scope="col">Compared with</th></tr></thead><tbody></tbody></table>
+    </div>
+    <div>
+      <h3>Tested and dropped</h3>
+      <ul class="dropped">
+        <li><b>Share of residents aged 55 to 64.</b>They turn 65 soon, but the share had almost no link to Medicare growth (correlation &minus;0.08): those are often older rural counties that are also losing older residents.</li>
+        <li><b>Building permits.</b>Strongly tied to growth, but adding them made the out-of-time forecast worse (3.86 against 3.54 points). The migration history already carries that signal.</li>
+        <li><b>Total net migration.</b>Helped slightly with states held out, then made the out-of-time forecast worse (3.82 against 3.54).</li>
+        <li><b>Medicaid expansion.</b>Uninsured rates fell about 8 points in expansion and non-expansion states alike (extra fall 0.12 points, p&nbsp;=&nbsp;0.92), so there is no coverage change to forecast from.</li>
+        <li><b>Fast-food restaurants per resident.</b>Tested with Census business counts against county diabetes and obesity rates. It added nothing beyond the survey risk factors (diabetes, states held out: R&sup2; 0.901 without it, 0.899 with it). Results: results/fastfood_output.txt.</li>
+        <li><b>Twelve more possible drivers of patient growth.</b>Unhealthy air days, mining, manufacturing, farm and construction jobs, job growth, hospital closures in the county and next door, dialysis stations, overdose deaths and veterans. Each was tested against the change in Medicare patients with any office visit, 2019&ndash;2024, after aging and migration, with whole states held out, and again on 2015&ndash;2020 where the data reach back. That is a general visit count, not a count by condition, so it cannot rule out, for example, dialysis stations predicting kidney patients. None was kept. The closest, manufacturing jobs, cut error by 2.1% next to the other controls but only 1.0% on its own, below our 2% rule, and failed on 2015&ndash;2020. The source files were downloaded by hand. Results: results/factors.json.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="sharper rv">
+    <h3>What would make this sharper</h3>
+    <p class="note">With access to this data, the estimates would be more exact, and we could test signals public data cannot.</p>
+    <dl class="sh-g">
+      <div class="sh-h" aria-hidden="true"><span>Data we would want</span><span>What it would let us predict</span></div>
+      <div><dt>A hospital&rsquo;s own admissions and referrals by ZIP</dt><dd>Real local demand, instead of national averages per patient.</dd></div>
+      <div><dt>Pharmacy sales by ZIP: insulin, inhalers, statins</dt><dd>A test of whether prescriptions show disease growth before surveys do.</dd></div>
+      <div><dt>All-payer claims databases, such as Utah&rsquo;s</dt><dd>Disease rates from real diagnoses, not survey models.</dd></div>
+      <div><dt>The full Medicare clinician file and state licensing boards, with birth year and active status</dt><dd>Exact headcounts and retirement timing instead of graduation-year guesses, and an end to the Medicare-only undercount (Idaho endocrinology: 13 in Medicare against 22 in the registry, which overcounts).</dd></div>
+      <div><dt>Appointment wait times</dt><dd>Actual access, not just headcount.</dd></div>
+      <div><dt>Residency match and fellowship placement data</dt><dd>Who is coming, and where they go.</dd></div>
+      <div><dt>Cigarette and vape sales by ZIP</dt><dd>A test of whether sales signal lung and heart need years ahead. Survey smoking rates did not, in our tests.</dd></div>
+    </dl>
   </div>
 </section>
 </main>
@@ -399,6 +495,8 @@ const fPct=c=>isNum(c)?fInt(Math.round(c*100))+'%':'n/a';
 const fChg=v=>isNum(v)?(v>=0?'+':'−')+f1(Math.abs(v))+'%':'–';
 const fSign=v=>{if(!isNum(v))return '–';if(Math.abs(v)<.05)v=0;return (v>=0?'+':'−')+f1(Math.abs(v));};
 const fId=v=>isNum(v)?f1(v)+'%':'–';
+const fBig=v=>Math.abs(v)>=1e6?f1(v/1e6)+' million':fInt(Math.round(v/1e3)*1e3);
+const fMore=v=>isNum(v)?fBig(Math.abs(v))+(v>=0?' more':' fewer')+' patients':'';
 const get=(o,k,s)=>(o&&o[k]&&isNum(o[k][s]))?o[k][s]:null;
 const retOf=(o,s)=>(o&&o.ret&&isNum(o.ret[s]))?o.ret[s]:null;
 const lc=s=>s==='Hematology/Oncology'?'hematology/oncology':s.toLowerCase();
@@ -442,7 +540,8 @@ function vals(o,s,m){
   return {h,n,c};}
 
 // ---------- color ----------
-const color=d3.scaleLinear().domain([0,.25,.5,.75,1]).range(['#3F130D','#8E3424','#C46A48','#E3AE8C','#F1E9DF']).interpolate(d3.interpolateLab).clamp(true);
+const ramp=d3.scaleLinear().domain([0,.35,.7,1]).range(['#5a0f0f','#a51d1d','#f59e0b','#f5f5f4']).interpolate(d3.interpolateLab).clamp(true);
+const color=c=>c<=0?'#0a0a0a':ramp(c);
 const fill=o=>{const c=vals(o).c;return c===null?'url(#nodata)':color(c);};
 
 // ---------- geometry ----------
@@ -477,6 +576,7 @@ function showTip(ev,name,o){
   tip.textContent='';el('b',null,name,tip);
   const v=vals(o);
   if(!o||(v.c===null&&v.n===null))el('div',null,'No data',tip);
+  else if(v.c===null&&isNum(v.n)&&v.n<1){el('div',null,'Needs less than one '+lc(spec)+' specialist',tip);el('div',null,'Have '+fN(v.h)+' · need '+fN(v.n)+(mode!=='today'?' in 5 years':''),tip);}
   else{const a=el('div',null,null,tip);el('span','num',fPct(v.c),a);a.appendChild(document.createTextNode(' of '+lc(spec)+' need covered'));
     el('div',null,'Have '+fN(v.h)+' · need '+fN(v.n)+(mode!=='today'?' in 5 years':''),tip);}
   tip.hidden=false;const r=wrap.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
@@ -502,7 +602,6 @@ function zoomTo(f){
   sG.selectAll('path').classed('faded',d=>d.id!==f);
   aB.attr('d',path(feat));
   setZoom(k,tx,ty);stSel.value=f;
-  if(ST[f]&&ST[f].abbr){fixSt=ST[f].abbr;renderFix();}
   renderCrumb();renderPanel();}
 function reset(){
   if(active===null&&selC===null)return;
@@ -528,15 +627,12 @@ function renderCrumb(){
 // ---------- legend ----------
 (function legend(){
   const lg=d3.select('#leg'),x0=6,x1=300,y=4,h=10,sx=d3.scaleLinear().domain([0,1]).range([x0,x1]);
-  hatch(lg.append('defs'),'nodataL');
   const N=60;
   lg.append('g').selectAll('rect').data(d3.range(N)).join('rect')
     .attr('x',i=>x0+(x1-x0)*i/N).attr('width',(x1-x0)/N+.6).attr('y',y).attr('height',h).attr('fill',i=>color((i+.5)/N));
   [[0,'0%'],[.25,'25%'],[.5,'50%'],[.75,'75%'],[1,'100%+']].forEach(([v,t],i)=>{
     lg.append('line').attr('class','tk').attr('x1',sx(v)).attr('x2',sx(v)).attr('y1',y+h).attr('y2',y+h+4);
-    lg.append('text').attr('x',sx(v)).attr('y',y+h+17).attr('text-anchor',i===0?'start':i===4?'end':'middle').text(t);});
-  lg.append('rect').attr('x',326).attr('y',y).attr('width',18).attr('height',h).attr('rx',1).attr('fill','url(#nodataL)');
-  lg.append('text').attr('x',326).attr('y',y+h+17).text('No data');})();
+    lg.append('text').attr('x',sx(v)).attr('y',y+h+17).attr('text-anchor',i===0?'start':i===4?'end':'middle').text(t);});})();
 
 // ---------- panel pieces ----------
 function specTable(o,parent){
@@ -555,6 +651,7 @@ function headline(o,parent){
   const hn=el('div','stat-hn',null,box);
   hn.appendChild(document.createTextNode('Have '));el('span','num',fN(v.h),hn);
   hn.appendChild(document.createTextNode(' · need '));el('span','num',fN(v.n),hn);
+  if(o.id&&get(o,'sup',spec)===0)el('p','line','No Medicare-enrolled '+people(spec)+' practice here. Clinicians who do not bill Medicare are not counted.',box);
   if(mode!=='today'){const h0=get(o,'sup',spec),rt=retOf(o,spec);
     el('p','line',rt!==null&&h0!==null?'Today '+fN(h0)+'. About '+fN(rt)+' expected to retire by 2031.':'No retirement estimate for this area.',box);}}
 function rankList(title,items,parent){
@@ -566,7 +663,7 @@ function recruitList(abbr,s,parent,opts){
   if(s==='Primary care'){el('p','note','The clinician file used for this covers specialists only, so primary care is not ranked.',parent);return;}
   const R=RS[abbr]&&RS[abbr][s];
   if(!R||!R.top||!R.top.length){el('p','note','Too few '+lc(s)+' graduates since 2005 practice in '+nm+' to rank schools.',parent);return;}
-  if(opts.lede)el('p','note','Medical schools whose '+lc(s)+' graduates practice in '+nm+' far more often than average. '+fInt(R.grads)+' graduates since 2005 practice here in all.',parent);
+  if(opts.lede)el('p','note','Medical schools whose '+lc(s)+' graduates practice in '+nm+' far more often than average. '+fInt(R.grads)+' graduates since 2005 practice here in all. This shows where graduates settle, not why: many stay near their residency or home.',parent);
   R.top.forEach(x=>{const d=el('div','rec',null,parent),t=el('div','rec-t',null,d);
     const sn=el('span',null,x.school,t);if(x.home===false)el('span','badge','Out-of-state lead',sn);el('span','num',f1(x.lift)+'×',t);
     el('div','rec-s',x.n+' of its '+x.of+' '+lc(s)+' graduates since 2005 practice in '+nm,d);});
@@ -574,7 +671,7 @@ function recruitList(abbr,s,parent,opts){
 function darkList(abbr,s,parent,limit,opts){
   opts=opts||{};const nm=ABBR[abbr]?stName(ABBR[abbr]):abbr;
   el('div','hd',opts.title||'About to go dark',parent);
-  el('p','note','Towns where all the '+people(s)+' billing Medicare finished medical school by 1986, so are likely 65 or older. Medicare-billing clinicians only.',parent);
+  el('p','note','Towns where all the '+people(s)+' billing Medicare finished medical school by 1986, so are likely 65 or older. Many doctors work past 65, so this flags a risk, not a date. Medicare-billing clinicians only.',parent);
   if(s==='Primary care'){el('p','note','Not available for primary care.',parent);return;}
   const L=(DS[abbr]&&DS[abbr][s])||[];
   if(!L.length){el('p','line','No town in '+nm+' depends only on near-retirement '+people(s)+'.',parent);return;}
@@ -597,7 +694,9 @@ function renderPanel(){
     if(ids.length){const lab=el('label',null,null,panel),hd=el('div','hd',null,lab);hd.textContent='Pick a county';
       const s=el('select','sel-co',null,lab);el('option',null,'Choose one of '+ids.length,s).value='';
       ids.forEach(id=>{const op=el('option',null,coName(id),s);op.value=id;});s.addEventListener('change',()=>{if(s.value)pickCounty(s.value);});}
-    if(o&&o.abbr){recruitList(o.abbr,spec,panel);darkList(o.abbr,spec,panel,5);}
+    if(o&&o.abbr){recruitList(o.abbr,spec,panel);darkList(o.abbr,spec,panel,5);
+      if(RS[o.abbr]||DS[o.abbr]){const ab=o.abbr,b=el('button','rowb',null,panel);b.type='button';el('span',null,'Full lists for '+stName(active)+' in How to fix it',b);el('span','x','↓',b);
+        b.addEventListener('click',()=>{fixSt=ab;fixSp=spec;renderFix();const f=$('fix');if(f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'});});}}
     if(o){el('div','hd','All specialties',panel);specTable(o,panel);}
     return;}
   el('h3',null,'United States',panel);
@@ -606,21 +705,25 @@ function renderPanel(){
   const ss=Object.keys(ST).filter(f=>sFeat[f]&&vals(ST[f]).c!==null).sort((a,b)=>vals(ST[a]).c-vals(ST[b]).c).slice(0,6);
   rankList('Lowest coverage',ss.map(f=>({label:stName(f),val:fPct(vals(ST[f]).c),go:()=>zoomTo(f)})),panel);
   el('p','line muted','Click a state, or choose one above, to see its counties, where to recruit and which towns are about to go dark.',panel);}
+const DRV_SPEC=[[/heart-disease/,'Cardiology'],[/^depression/,'Psychiatry'],[/cancer specialists/,'Hematology/Oncology']];
+function drvFits(x,s){for(const [re,k] of DRV_SPEC)if(re.test(x))return k===s;
+  const m=/of its \d+ (.+?) are likely to retire/.exec(x);return m?m[1]===people(s):true;}
 function heading(o,id,parent){
   const e=XC&&XC[id]&&typeof XC[id]==='object'?XC[id]:null;
   el('div','hd',"Where it's heading",parent);
   const row=(k,v)=>{const r=el('div','row',null,parent);el('span',null,k,r);el('span','x',v,r);};
   const h0=get(o,'sup',spec),rt=retOf(o,spec);
   if(e){
-    if(isNum(e.pop_growth_5y_pct))row('Population, next 5 years',fChg(e.pop_growth_5y_pct));
+    if(isNum(e.pop_growth_5y_pct))row('Adults 18 and older, next 5 years',fChg(e.pop_growth_5y_pct));
     if(isNum(e.age65_growth_5y_pct))row('Adults 65 and older, next 5 years',fChg(e.age65_growth_5y_pct));
     const pn=e.patients_now&&e.patients_now[spec],p5=e.patients_5y&&e.patients_5y[spec];
     if(isNum(pn)&&isNum(p5))row(spec+' patients',fN(pn)+' → '+fN(p5)+(pn>0?' ('+fChg((p5/pn-1)*100)+')':''));
     if(e.supply_5y&&isNum(e.supply_5y[spec]))row(spec+' specialists in 5 years',fN(e.supply_5y[spec])+(h0!==null?' (today '+fN(h0)+')':''));
     const g=vals(o,spec,'grow');if(g.c!==null)row('Need covered in 5 years',fPct(g.c));}
-  if(rt!==null&&h0!==null)row('Expected to retire by 2031',fN(rt)+' of '+fN(h0));
-  if(e&&Array.isArray(e.drivers_5y)&&e.drivers_5y.length){const ul=el('ul','note',null,parent);ul.style.paddingLeft='18px';ul.style.margin='10px 0 0';
-    e.drivers_5y.filter(x=>typeof x==='string').forEach(x=>el('li',null,x,ul));}
+  if(rt!==null&&h0)row('Expected to retire by 2031',fN(rt)+' of '+fN(h0));
+  const dv=e&&Array.isArray(e.drivers_5y)?e.drivers_5y.filter(x=>typeof x==='string'&&drvFits(x,spec)):[];
+  if(dv.length){el('p','note','County trends behind the forecast:',parent).style.margin='12px 0 0';const ul=el('ul','note',null,parent);ul.style.paddingLeft='18px';ul.style.margin='10px 0 0';
+    dv.forEach(x=>el('li',null,x,ul));}
   else if(!e&&rt===null)el('p','note','No five-year estimate for this county.',parent);}
 function renderCounty(id){
   const o=CO[id],st=(o&&o.st)||id.slice(0,2);
@@ -671,7 +774,8 @@ function stripItems(){
     {value:fPct(share('Cardiology')),text:'of cardiologists billing Medicare are likely to retire by 2031.'}];
   if(DARK&&isNum(DARK.towns_any))out.push({value:fInt(DARK.towns_any),text:'towns where every Medicare-billing specialist of one type is likely 65 or older.'});
   return out;}
-(function(){const dl=$('strip');stripItems().forEach(x=>{const d=el('div',null,null,dl);el('dt',null,x.value,d);el('dd',null,x.text,d);});})();
+(function(){const dl=$('strip'),it=stripItems();if(it.some(x=>String(x.text).length>140))dl.classList.add('long');
+  if(X&&Array.isArray(X.headline)&&X.headline.length)document.querySelector('.strip-src').textContent='Five-year figures: Census population estimates aged forward county by county, tested against CMS Medicare enrollment. Supply: Medicare-enrolled clinicians (CMS, November 2026).';it.forEach(x=>{const d=el('div',null,null,dl);el('dt',null,x.value,d);el('dd',null,x.text,d);});})();
 
 // ---------- chapter 2 ----------
 function belowHalf(s){return Object.values(CO).filter(c=>{if(!c)return false;const n=get(c,'need',s);if(n===null||n<1)return false;const a=vals(c,s,'today').c,b=vals(c,s,'next').c;return a!==null&&b!==null&&a>=.5&&b<.5;}).length;}
@@ -686,21 +790,21 @@ function renderRet(){
     b.addEventListener('click',()=>{setSpec(x.s);setMode('next');goMap();});});}
 function renderGrow(){
   const blk=$('growBlk');if(!XC){blk.hidden=true;return;}
-  const rows=SPECS.map(s=>{let a=0,b=0,k=0;Object.keys(XC).forEach(id=>{const e=XC[id];if(!e)return;const pn=e.patients_now&&e.patients_now[s],p5=e.patients_5y&&e.patients_5y[s];if(isNum(pn)&&isNum(p5)){a+=pn;b+=p5;k++;}});return {s,v:a>0?(b/a-1):null,k};}).filter(x=>x.v!==null).sort((a,b)=>b.v-a.v);
+  const rows=SPECS.map(s=>{let a=0,b=0,k=0;Object.keys(XC).forEach(id=>{const e=XC[id];if(!e)return;const pn=e.patients_now&&e.patients_now[s],p5=e.patients_5y&&e.patients_5y[s];if(isNum(pn)&&isNum(p5)){a+=pn;b+=p5;k++;}});return {s,v:a>0?(b/a-1):null,k,add:b-a};}).filter(x=>x.v!==null).sort((a,b)=>b.v-a.v);
   if(!rows.length){blk.hidden=true;return;}
   blk.hidden=false;$('twoHead').classList.remove('solo');
-  $('growNote').textContent='Change in the number of patients who need each specialty over the next five years, from aging and migration. Click one to see need in five years, with growth and retirements combined, on the map.';
-  const box=$('growBars');box.textContent='';const mx=d3.max(rows,x=>Math.abs(x.v))||1;
+  $('growNote').textContent='Change in the number of patients who need each specialty by 2029, from aging and migration at today’s disease rates. Same scale as the retirement bars, so the two can be compared directly. Click one to see need in five years, with growth and retirements combined, on the map.';
+  const box=$('growBars');box.textContent='';
   rows.forEach(x=>{const b=el('button','barrow'+(x.s===spec&&mode==='grow'?' on':''),null,box);b.type='button';
     b.setAttribute('aria-label',x.s+': patients '+fChg(x.v*100)+' in 5 years. Show on the map.');
-    const nm=el('span','nm',x.s,b);el('small',null,fInt(x.k)+' counties',nm);
-    const tr=el('span','tr',null,b),fl=el('span','fl',null,tr);fl.style.setProperty('--v',(Math.abs(x.v)/mx).toFixed(3));
+    const nm=el('span','nm',x.s,b);el('small',null,fMore(x.add),nm);
+    const tr=el('span','tr',null,b),fl=el('span','fl',null,tr);fl.style.setProperty('--v',Math.min(Math.abs(x.v),1).toFixed(3));
     el('span','vv',fChg(x.v*100),b);
     b.addEventListener('click',()=>{setSpec(x.s);setMode('grow');goMap();});});
   const top=$('growTop');top.textContent='';
-  const cs=Object.keys(XC).filter(id=>CO[id]&&get(CO[id],'need',spec)!==null&&CO[id].need[spec]>=1).map(id=>({id,a:vals(CO[id],spec,'today').c,b:vals(CO[id],spec,'grow').c}))
-    .filter(x=>x.a!==null&&x.b!==null&&x.b<x.a).sort((p,q)=>(p.b-p.a)-(q.b-q.a)).slice(0,5);
-  rankList('Biggest five-year drop in '+lc(spec)+' coverage',cs.map(x=>({label:coName(x.id)+', '+stAbbr(x.id.slice(0,2)),val:fPct(x.a)+' → '+fPct(x.b),go:()=>{setMode('grow');pickCounty(x.id);goMap();}})),top);}
+  const cs=Object.keys(XC).filter(id=>CO[id]&&get(CO[id],'need',spec)!==null&&CO[id].need[spec]>=1).map(id=>{const g=vals(CO[id],spec,'grow');return {id,a:vals(CO[id],spec,'today').c,b:g.c,gap:(g.n||0)-(g.h||0)};})
+    .filter(x=>x.a!==null&&x.b!==null&&x.a>=1&&x.b<.8).sort((p,q)=>q.gap-p.gap).slice(0,5);
+  rankList('Covered today, under 80% by 2029: '+lc(spec),cs.map(x=>({label:coName(x.id)+', '+stAbbr(x.id.slice(0,2)),val:fPct(x.a)+' → '+fPct(x.b),go:()=>{setMode('grow');pickCounty(x.id);goMap();}})),top);}
 
 // ---------- chapter 3 ----------
 const fixStSel=$('fixSt'),fixSpec=$('fixSpec');
@@ -728,13 +832,53 @@ function renderFix(){
 // ---------- extra validation notes ----------
 if(X&&Array.isArray(X.validation)){const ul=$('checks');X.validation.forEach(v=>{const li=el('li',null,null,ul);
   if(typeof v==='string')li.textContent=v;else if(v&&typeof v==='object'){if(v.title)el('b',null,v.title,li);li.appendChild(document.createTextNode(String(v.text||v.result||'')));}});}
+else if(X&&X.validation&&typeof X.validation==='object'){
+  const tb=document.querySelector('#fcTab tbody'),f2=d3.format('.2f'),dash=s=>String(s).replace(/->/g,'–');
+  const fmt=(v,m)=>!isNum(v)?'–':m==='R2'?'R² '+f2(v):f2(v)+' pts';
+  Object.keys(X.validation).forEach(k=>{const v=X.validation[k];if(!v||typeof v!=='object')return;
+    const worse=v.metric==='R2'?v.model<v.baseline:v.model>v.baseline,tr=el('tr',worse?'lost':null,null,tb);
+    const a=el('td',null,dash(k),tr);if(v.held_out)el('small',null,dash(v.held_out),a);
+    const b=el('td',null,null,tr);el('span','num',fmt(v.model,v.metric),b);if(v.model_name)el('small',null,dash(v.model_name),b);
+    const c=el('td',null,null,tr);el('span','num',fmt(v.baseline,v.metric),c);if(v.baseline_name)el('small',null,dash(v.baseline_name),c);});
+  if(tb.children.length)$('fcBlk').hidden=false;}
+if(XC){$('limX').hidden=false;$('srcX').hidden=false;}
+
+// ---------- chapter 2 lead (EXTRA) ----------
+let SQ=null, sqSp=SPECS.indexOf('Cardiology')>=0?'Cardiology':spec;
+(function(){
+  const M=X&&X.meta&&typeof X.meta==='object'?X.meta:null;if(!M)return;
+  const w=M.where_growth_lands&&M.where_growth_lands.Cardiology;
+  if(w&&isNum(w.added_patients)&&isNum(w.share_in_counties_adequate_today)&&isNum(w.top100_share)){
+    const below=m=>Object.values(CO).filter(c=>{if(!c)return false;const n=get(c,'need','Cardiology');if(n===null||n<1)return false;const v=vals(c,'Cardiology',m).c;return v!==null&&v<.5;}).length;
+    const b0=below('today'),b1=below('next'),b2=below('grow');
+    $('h-heading').textContent='Retirements deepen today’s gaps. Patient growth lands somewhere else.';
+    $('headingP').textContent='In cardiology, counties with less than half the cardiologists they need go from '+fInt(b0)+' today to '+fInt(b1)+' if likely retirees are not replaced, and to '+fInt(b2)+' once patient growth is added. Retirements do most of the damage, and they hit counties that are already short. '
+      +'Growth lands elsewhere: of about '+fBig(w.added_patients)+' more heart-disease and stroke cases by 2029 (someone with both counts twice), '
+      +fPct(w.share_in_counties_adequate_today)+' are in counties with enough cardiologists today, and '+fPct(w.top100_share)+' in just 100 counties.'
+      +(isNum(w.corr_growth_vs_coverage_today)?' How fast a county’s patients grow has almost no link to how well covered it is today (correlation '+d3.format('.2f')(w.corr_growth_vs_coverage_today)+').':'');
+    $('known').hidden=false;}
+  SQ=M.double_squeeze&&typeof M.double_squeeze==='object'?M.double_squeeze:null;
+  renderSqueeze();})();
+function renderSqueeze(){
+  const spec=sqSp,q=SQ&&SQ[spec];
+  if(!q||!isNum(q.counties)||!isNum(q.adults)||!q.counties){$('squeeze').hidden=true;return;}
+  const t=$('sqTitle');t.textContent='';el('em',null,fInt(q.counties)+(q.counties===1?' county':' counties'),t);
+  t.appendChild(document.createTextNode(', home to '+fBig(q.adults)+' adults, face a double squeeze in '+lc(spec)+'.'));
+  $('sqP').textContent='Counties with at least 3 '+people(spec)+' today, at least 15% more patients who need them by 2029, and at least a third of those '+people(spec)+' likely to retire by 2031. The patient growth comes from the tested forecast; the retirements are estimates from graduation year. If both hold, these are the first places to plan recruiting. Change the specialty on the map to see others.';
+  const box=$('sqList');box.textContent='';
+  (Array.isArray(q.examples)?q.examples:[]).forEach(s=>{const m=/\((\d{5})\)/.exec(String(s));if(!m)return;const id=m[1],o=CO[id],e=XC&&XC[id];
+    const pn=e&&e.patients_now&&e.patients_now[spec],p5=e&&e.patients_5y&&e.patients_5y[spec],h0=get(o,'sup',spec),r=retOf(o,spec);
+    const bits=[];if(isNum(pn)&&isNum(p5)&&pn>0)bits.push(fChg((p5/pn-1)*100)+' patients');if(h0&&r!==null)bits.push('about '+fInt(Math.round(r))+' of '+fInt(Math.round(h0))+' retiring');
+    const b=el('button','rowb',null,box);b.type='button';el('span',null,coName(id)+', '+stAbbr(id.slice(0,2)),b);el('span','x',bits.join(' · '),b);
+    const sp=spec;b.addEventListener('click',()=>{setSpec(sp);setMode('grow');pickCounty(id);goMap();});});
+  $('squeeze').hidden=false;}
 
 // ---------- controls ----------
 const mT=$('mToday'),mN=$('mNext'),mG=$('mGrow'),fnote=$('fnote');
 if(Object.keys(GS).length)mG.hidden=false;
 if(!Object.values(CO).some(c=>c&&c.need_next)){mN.hidden=true;}
 function goMap(){const t=$('explore');if(t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'start'});t.focus({preventScroll:true});}
-function setSpec(s){if(SPECS.indexOf(s)<0)return;spec=s;fixSp=s;sel.value=s;recolor();renderPanel();renderRet();renderGrow();renderFix();}
+function setSpec(s){if(SPECS.indexOf(s)<0)return;spec=s;sqSp=s;sel.value=s;recolor();renderPanel();renderRet();renderGrow();renderSqueeze();}
 function setMode(m){if(m==='grow'&&mG.hidden)m='next';mode=m;
   [[mT,'today'],[mN,'next'],[mG,'grow']].forEach(([b,k])=>b.setAttribute('aria-pressed',String(m===k)));
   const fn=m==='next'?(D&&typeof D.forecast_note==='string'?D.forecast_note:''):m==='grow'?('Need in 5 years: expected supply after retirements, divided by need scaled by projected patient numbers (aging and migration).'+(X&&typeof X.note==='string'?' '+X.note:'')):'';
