@@ -1,0 +1,86 @@
+Cohort frame 2019: 3078 counties with the target. Frame 2015: 3080.
+Residual (E&M users change minus cohort growth): mean -31.75, sd 11.90 points.
+Sensitivity residual (MA-adjusted): mean -10.07, sd 6.77 points; corr with MA share -0.274
+Correlation of residual with the Medicare Advantage share at 2019: -0.415
+
+air_unhealthy_day_share (984 counties): corr +0.073, partial corr after controls +0.113
+  held-out MAE: intercept-only 8.168 | factor 8.207 | controls 6.989 | controls+factor 6.949
+  without MA control: controls 7.415 | controls+factor 7.421
+  replication 2015->2020 (1008 counties): partial corr +0.080, controls 8.158 vs controls+factor 8.161
+  sensitivity (MA-adjusted target): corr -0.009, controls 3.820 vs controls+factor 3.831
+  verdict: drop
+
+industry_mining_share (1339 counties): corr -0.011, partial corr after controls -0.067
+  held-out MAE: intercept-only 8.177 | factor 8.248 | controls 6.731 | controls+factor 6.741
+  without MA control: controls 7.158 | controls+factor 7.165
+  replication 2015->2020 (2366 counties): partial corr -0.050, controls 8.176 vs controls+factor 8.261
+  sensitivity (MA-adjusted target): corr -0.099, controls 4.116 vs controls+factor 4.086
+  verdict: drop
+
+industry_manufacturing_share (2845 counties): corr -0.181, partial corr after controls -0.185
+  held-out MAE: intercept-only 8.535 | factor 8.446 | controls 6.763 | controls+factor 6.621
+  without MA control: controls 7.219 | controls+factor 7.066
+  replication 2015->2020 (2973 counties): partial corr -0.096, controls 8.475 vs controls+factor 8.487
+  sensitivity (MA-adjusted target): corr -0.067, controls 4.056 vs controls+factor 4.046
+  verdict: drop
+
+industry_ag_support_share (1173 counties): corr -0.043, partial corr after controls +0.010
+  held-out MAE: intercept-only 8.479 | factor 8.497 | controls 6.604 | controls+factor 6.613
+  without MA control: controls 7.108 | controls+factor 7.114
+  replication 2015->2020 (2220 counties): partial corr +0.002, controls 8.823 vs controls+factor 8.832
+  sensitivity (MA-adjusted target): corr -0.064, controls 3.818 vs controls+factor 3.819
+  verdict: drop
+
+industry_construction_share (3005 counties): corr +0.014, partial corr after controls -0.087
+  held-out MAE: intercept-only 8.781 | factor 8.789 | controls 6.970 | controls+factor 6.943
+  without MA control: controls 7.452 | controls+factor 7.404
+  replication 2015->2020 (3008 counties): partial corr -0.021, controls 8.486 vs controls+factor 8.497
+  sensitivity (MA-adjusted target): corr -0.016, controls 4.242 vs controls+factor 4.243
+  verdict: drop
+
+job_growth_5y (3019 counties): corr -0.026, partial corr after controls -0.053
+  held-out MAE: intercept-only 8.795 | factor 8.814 | controls 6.953 | controls+factor 6.933
+  without MA control: controls 7.411 | controls+factor 7.383
+  sensitivity (MA-adjusted target): corr +0.014, controls 4.253 vs controls+factor 4.253
+  verdict: drop
+
+hospital_closures_neighbours_5y (3037 counties): corr -0.038, partial corr after controls +0.024
+  held-out MAE: intercept-only 8.831 | factor 8.847 | controls 6.981 | controls+factor 6.988
+  without MA control: controls 7.450 | controls+factor 7.461
+  sensitivity (MA-adjusted target): corr -0.040, controls 4.275 vs controls+factor 4.279
+  verdict: drop
+
+hospital_closures_own_5y (3037 counties): corr -0.008, partial corr after controls +0.085
+  held-out MAE: intercept-only 8.831 | factor 8.836 | controls 6.981 | controls+factor 6.963
+  without MA control: controls 7.450 | controls+factor 7.432
+  sensitivity (MA-adjusted target): corr -0.046, controls 4.275 vs controls+factor 4.280
+  verdict: drop
+
+dialysis_stations_per_100k (1817 counties): corr -0.249, partial corr after controls -0.030
+  held-out MAE: intercept-only 8.104 | factor 7.769 | controls 6.657 | controls+factor 6.662
+  without MA control: controls 7.000 | controls+factor 7.028
+  sensitivity (MA-adjusted target): corr -0.130, controls 3.854 vs controls+factor 3.900
+  verdict: drop
+
+dialysis_stations_added_5y_per_100k (1843 counties): corr +0.009, partial corr after controls -0.002
+  held-out MAE: intercept-only 8.160 | factor 8.176 | controls 6.697 | controls+factor 6.713
+  without MA control: controls 7.044 | controls+factor 7.059
+  sensitivity (MA-adjusted target): corr +0.000, controls 3.882 vs controls+factor 3.885
+  verdict: drop
+
+drug_poisoning_death_rate (3035 counties): corr -0.241, partial corr after controls -0.094
+  held-out MAE: intercept-only 8.820 | factor 8.718 | controls 6.980 | controls+factor 6.963
+  without MA control: controls 7.394 | controls+factor 7.383
+  replication 2015->2020 (3007 counties): partial corr -0.101, controls 8.492 vs controls+factor 8.542
+  sensitivity (MA-adjusted target): corr -0.189, controls 4.275 vs controls+factor 4.291
+  verdict: drop
+
+veterans_per_1000 (3041 counties): corr +0.108, partial corr after controls +0.019
+  held-out MAE: intercept-only 8.834 | factor 8.821 | controls 7.001 | controls+factor 7.018
+  without MA control: controls 7.473 | controls+factor 7.491
+  sensitivity (MA-adjusted target): corr +0.214, controls 4.274 vs controls+factor 4.238
+  verdict: drop
+
+Hospital closures 2015-2019 in POS (code 01, open in 2014): 283. Sheps list, same years: 65 names; 33 matched by name.
+
+Wrote results/factors.json

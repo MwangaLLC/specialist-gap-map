@@ -438,6 +438,7 @@ tr.on td:first-child{font-weight:600}
         <li><b>Total net migration.</b>Helped slightly with states held out, then made the out-of-time forecast worse (3.82 against 3.54).</li>
         <li><b>Medicaid expansion.</b>Uninsured rates fell about 8 points in expansion and non-expansion states alike (extra fall 0.12 points, p&nbsp;=&nbsp;0.92), so there is no coverage change to forecast from.</li>
         <li><b>Fast-food restaurants per resident.</b>Tested with Census business counts against county diabetes and obesity rates. It added nothing beyond the survey risk factors (diabetes, states held out: R&sup2; 0.901 without it, 0.899 with it). Results: results/fastfood_output.txt.</li>
+        <li><b>Twelve more possible drivers of patient growth.</b>Unhealthy air days, mining, manufacturing, farm and construction jobs, job growth, hospital closures in the county and next door, dialysis stations, overdose deaths and veterans. Each was tested against real Medicare patient counts for 2019&ndash;2024, after aging and migration, with whole states held out, and again on 2015&ndash;2020 where the data reach back. None was kept. Only manufacturing cleared the bar in 2019&ndash;2024 (2% less error), and it did not hold up in 2015&ndash;2020. Results: results/factors.json.</li>
       </ul>
     </div>
   </div>
