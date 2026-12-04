@@ -1,0 +1,585 @@
+{
+ "medicare_2019_2024_cv": {
+  "n_counties": 3077,
+  "held_out": "10 folds of whole states",
+  "results": {
+   "zero growth": {
+    "MAE_pp": 8.867923329941888,
+    "MAE_pp_weighted": 10.722434563439828,
+    "R2": -1.624030395828957,
+    "spearman": 0.0,
+    "top20_precision": 0.2
+   },
+   "national average growth": {
+    "MAE_pp": 5.4897279061057525,
+    "MAE_pp_weighted": 4.085061158896952,
+    "R2": -0.11382016226824443,
+    "spearman": -0.12245472488598688,
+    "top20_precision": 0.14772727272727273
+   },
+   "previous 5-yr growth (raw)": {
+    "MAE_pp": 5.059027390997356,
+    "MAE_pp_weighted": 4.3407676895286675,
+    "R2": -0.22327092119838743,
+    "spearman": 0.6371919860889255,
+    "top20_precision": 0.6688311688311688
+   },
+   "previous growth (fitted)": {
+    "MAE_pp": 3.6809153141229385,
+    "MAE_pp_weighted": 2.507951607249908,
+    "R2": 0.34990717111605485,
+    "spearman": 0.6352084825620501,
+    "top20_precision": 0.6623376623376623
+   },
+   "previous Census 65+ growth (fitted)": {
+    "MAE_pp": 3.759637783920627,
+    "MAE_pp_weighted": 2.65390530246921,
+    "R2": 0.3420543301627862,
+    "spearman": 0.6025880856268427,
+    "top20_precision": 0.663961038961039
+   },
+   "previous Census 65+ and Medicare momentum (fitted)": {
+    "MAE_pp": 3.7282038509648245,
+    "MAE_pp_weighted": 2.6009855228637218,
+    "R2": 0.34884977590709243,
+    "spearman": 0.6077538505944787,
+    "top20_precision": 0.672077922077922
+   },
+   "recent 2-yr momentum (fitted)": {
+    "MAE_pp": 4.407659281745826,
+    "MAE_pp_weighted": 3.4808666667401678,
+    "R2": 0.15262646399250301,
+    "spearman": 0.5173843450282595,
+    "top20_precision": 0.5568181818181818
+   },
+   "aging only, national rates (raw, no fitting)": {
+    "MAE_pp": 5.421679782787866,
+    "MAE_pp_weighted": 5.1819254803269805,
+    "R2": -0.11428237986264667,
+    "spearman": 0.5037273441568382,
+    "top20_precision": 0.5438311688311688
+   },
+   "aging + past county migration (raw Hamilton-Perry)": {
+    "MAE_pp": 3.884367404197599,
+    "MAE_pp_weighted": 3.557172470569734,
+    "R2": 0.3284376470415348,
+    "spearman": 0.7209352430792457,
+    "top20_precision": 0.6883116883116883
+   },
+   "aging (fitted)": {
+    "MAE_pp": 4.275929198285272,
+    "MAE_pp_weighted": 3.873465223897131,
+    "R2": 0.19599930556076295,
+    "spearman": 0.495272325198588,
+    "top20_precision": 0.5373376623376623
+   },
+   "aging + momentum": {
+    "MAE_pp": 4.026794715582221,
+    "MAE_pp_weighted": 3.3204522774024707,
+    "R2": 0.26314826558274906,
+    "spearman": 0.5605892401499021,
+    "top20_precision": 0.6055194805194806
+   },
+   "aging + momentum + net migration": {
+    "MAE_pp": 3.614874001716505,
+    "MAE_pp_weighted": 2.7902352182116115,
+    "R2": 0.3910527421370955,
+    "spearman": 0.6525928665706994,
+    "top20_precision": 0.6298701298701299
+   },
+   "aging + momentum + net migration + permits": {
+    "MAE_pp": 3.4159028072501507,
+    "MAE_pp_weighted": 2.7116476827400464,
+    "R2": 0.4532084738874882,
+    "spearman": 0.6927363734843673,
+    "top20_precision": 0.6542207792207793
+   },
+   "aging + momentum + permits": {
+    "MAE_pp": 3.5414783799531624,
+    "MAE_pp_weighted": 2.8276469577961656,
+    "R2": 0.4180197891102331,
+    "spearman": 0.6629732881777742,
+    "top20_precision": 0.6396103896103896
+   },
+   "Hamilton-Perry + momentum + net migration + permits": {
+    "MAE_pp": 3.121609001849111,
+    "MAE_pp_weighted": 2.2504210098602067,
+    "R2": 0.5089836936845897,
+    "spearman": 0.7412679183920137,
+    "top20_precision": 0.6883116883116883
+   },
+   "momentum + net migration + permits (no aging)": {
+    "MAE_pp": 3.7199686150455418,
+    "MAE_pp_weighted": 2.9517481780946517,
+    "R2": 0.3786134332963992,
+    "spearman": 0.6238641979048564,
+    "top20_precision": 0.6055194805194806
+   },
+   "Hamilton-Perry + fitted shift": {
+    "MAE_pp": 3.2387335981267045,
+    "MAE_pp_weighted": 2.1392845551473583,
+    "R2": 0.46634077548888775,
+    "spearman": 0.7209889182229823,
+    "top20_precision": 0.689935064935065
+   },
+   "Hamilton-Perry + fitted permits correction": {
+    "MAE_pp": 3.186756266984919,
+    "MAE_pp_weighted": 2.293151910354953,
+    "R2": 0.47402136932514416,
+    "spearman": 0.7270099196145318,
+    "top20_precision": 0.689935064935065
+   },
+   "Hamilton-Perry + fitted migration correction": {
+    "MAE_pp": 3.1801300180779566,
+    "MAE_pp_weighted": 2.248202507852159,
+    "R2": 0.4765758899301932,
+    "spearman": 0.7273941191583523,
+    "top20_precision": 0.6883116883116883
+   },
+   "Hamilton-Perry + fitted permits and migration correction": {
+    "MAE_pp": 3.183096199773858,
+    "MAE_pp_weighted": 2.2909916796868073,
+    "R2": 0.4756095785794019,
+    "spearman": 0.7290357679655987,
+    "top20_precision": 0.689935064935065
+   }
+  }
+ },
+ "medicare_oot_fit2015_test2020": {
+  "n_train": 3081,
+  "n_test": 3078,
+  "held_out": "out of time: fit 2015->2020, test 2020->2025",
+  "results": {
+   "zero growth": {
+    "MAE_pp": 8.685667990119182,
+    "MAE_pp_weighted": 10.740569770899269,
+    "R2": -1.4675687225120533,
+    "spearman": 0.0,
+    "top20_precision": 0.2
+   },
+   "national average growth": {
+    "MAE_pp": 6.941036787362184,
+    "MAE_pp_weighted": 4.6991292867040215,
+    "R2": -0.6007436008496425,
+    "spearman": NaN,
+    "top20_precision": 0.20012995451591942
+   },
+   "previous 5-yr growth (raw)": {
+    "MAE_pp": 5.257755297965539,
+    "MAE_pp_weighted": 3.8553552134917166,
+    "R2": -0.29855878472876496,
+    "spearman": 0.5932733167455597,
+    "top20_precision": 0.6168831168831169
+   },
+   "previous Census 65+ growth (fitted)": {
+    "MAE_pp": 4.556810144890098,
+    "MAE_pp_weighted": 3.2626590506756648,
+    "R2": 0.1263494519939683,
+    "spearman": 0.5944413849687359,
+    "top20_precision": 0.6233766233766234
+   },
+   "previous Census 65+ and Medicare momentum (fitted)": {
+    "MAE_pp": 4.940398792626894,
+    "MAE_pp_weighted": 2.887318798706116,
+    "R2": -0.19774030123791975,
+    "spearman": 0.5103103232786387,
+    "top20_precision": 0.5535714285714286
+   },
+   "recent 2-yr momentum (fitted)": {
+    "MAE_pp": 5.406973557791915,
+    "MAE_pp_weighted": 2.851386880166308,
+    "R2": -0.5781871546687349,
+    "spearman": 0.45639512460120485,
+    "top20_precision": 0.5064935064935064
+   },
+   "aging only, national rates (raw, no fitting)": {
+    "MAE_pp": 5.295557985646205,
+    "MAE_pp_weighted": 4.646108493264575,
+    "R2": -0.09426874819052267,
+    "spearman": 0.4973553230976056,
+    "top20_precision": 0.5373376623376623
+   },
+   "aging + past county migration (raw Hamilton-Perry)": {
+    "MAE_pp": 3.9548046761519555,
+    "MAE_pp_weighted": 3.0952374921590016,
+    "R2": 0.27087560195822336,
+    "spearman": 0.699345074181876,
+    "top20_precision": 0.6590909090909091
+   },
+   "aging (fitted)": {
+    "MAE_pp": 4.615830815126169,
+    "MAE_pp_weighted": 3.833133058218584,
+    "R2": 0.10382419743908944,
+    "spearman": 0.4973553230976056,
+    "top20_precision": 0.5373376623376623
+   },
+   "aging + momentum": {
+    "MAE_pp": 4.937613135984818,
+    "MAE_pp_weighted": 2.695965407420986,
+    "R2": -0.3023254354995497,
+    "spearman": 0.5042383066352182,
+    "top20_precision": 0.547077922077922
+   },
+   "aging + momentum + net migration": {
+    "MAE_pp": 4.845112047386992,
+    "MAE_pp_weighted": 2.795968213903262,
+    "R2": -0.198893775639859,
+    "spearman": 0.5330048707115494,
+    "top20_precision": 0.5535714285714286
+   },
+   "aging + momentum + net migration + permits": {
+    "MAE_pp": 4.854129147386264,
+    "MAE_pp_weighted": 3.0912322999400637,
+    "R2": -0.18143179426831635,
+    "spearman": 0.5600640823726514,
+    "top20_precision": 0.573051948051948
+   },
+   "aging + momentum + permits": {
+    "MAE_pp": 4.891511218827451,
+    "MAE_pp_weighted": 3.1058044462645444,
+    "R2": -0.20984895427993489,
+    "spearman": 0.5554685070819035,
+    "top20_precision": 0.5714285714285714
+   },
+   "Hamilton-Perry + momentum + net migration + permits": {
+    "MAE_pp": 4.41695339628833,
+    "MAE_pp_weighted": 3.187147358989349,
+    "R2": 0.05146283607535984,
+    "spearman": 0.6185300101514954,
+    "top20_precision": 0.6298701298701299
+   },
+   "momentum + net migration + permits (no aging)": {
+    "MAE_pp": 5.3383153898572315,
+    "MAE_pp_weighted": 3.351064048716967,
+    "R2": -0.4363353321134309,
+    "spearman": 0.5141497581740625,
+    "top20_precision": 0.5568181818181818
+   },
+   "Hamilton-Perry + fitted shift": {
+    "MAE_pp": 3.538115780396017,
+    "MAE_pp_weighted": 2.5212891567911124,
+    "R2": 0.35868059539195785,
+    "spearman": 0.699345074181876,
+    "top20_precision": 0.6590909090909091
+   },
+   "Hamilton-Perry + fitted permits correction": {
+    "MAE_pp": 3.8594457908402346,
+    "MAE_pp_weighted": 3.303705250090365,
+    "R2": 0.28549614371340815,
+    "spearman": 0.7132495261688381,
+    "top20_precision": 0.6607142857142857
+   },
+   "Hamilton-Perry + fitted migration correction": {
+    "MAE_pp": 3.818798447876325,
+    "MAE_pp_weighted": 3.058702924950148,
+    "R2": 0.2976945055442505,
+    "spearman": 0.7035383832769408,
+    "top20_precision": 0.6558441558441559
+   },
+   "Hamilton-Perry + fitted permits and migration correction": {
+    "MAE_pp": 3.860859878930672,
+    "MAE_pp_weighted": 3.307797943162064,
+    "R2": 0.2853209399514267,
+    "spearman": 0.7134704812718525,
+    "top20_precision": 0.663961038961039
+   }
+  }
+ },
+ "medicare_2020_2025_cv": {
+  "n_counties": 3078,
+  "held_out": "10 folds of whole states",
+  "results": {
+   "zero growth": {
+    "MAE_pp": 8.685667990119182,
+    "MAE_pp_weighted": 10.740569770899269,
+    "R2": -1.4675687225120533,
+    "spearman": 0.0,
+    "top20_precision": 0.2
+   },
+   "national average growth": {
+    "MAE_pp": 5.562592112668315,
+    "MAE_pp_weighted": 3.9278961733328694,
+    "R2": -0.1393335127322035,
+    "spearman": -0.0990607696560898,
+    "top20_precision": 0.14123376623376624
+   },
+   "previous 5-yr growth (raw)": {
+    "MAE_pp": 5.257755297965539,
+    "MAE_pp_weighted": 3.8553552134917166,
+    "R2": -0.29855878472876496,
+    "spearman": 0.5932733167455597,
+    "top20_precision": 0.6168831168831169
+   },
+   "previous growth (fitted)": {
+    "MAE_pp": 3.8851683034048095,
+    "MAE_pp_weighted": 2.8134609151698204,
+    "R2": 0.28363809182473143,
+    "spearman": 0.5924489158783222,
+    "top20_precision": 0.6152597402597403
+   },
+   "previous Census 65+ growth (fitted)": {
+    "MAE_pp": 3.843445161975276,
+    "MAE_pp_weighted": 2.793335242985396,
+    "R2": 0.3070866661785713,
+    "spearman": 0.5922715346613561,
+    "top20_precision": 0.6201298701298701
+   },
+   "previous Census 65+ and Medicare momentum (fitted)": {
+    "MAE_pp": 3.839064740205452,
+    "MAE_pp_weighted": 2.785101572713587,
+    "R2": 0.3065537889410844,
+    "spearman": 0.5923837199409271,
+    "top20_precision": 0.6233766233766234
+   },
+   "recent 2-yr momentum (fitted)": {
+    "MAE_pp": 4.572192188459605,
+    "MAE_pp_weighted": 3.7427109825326754,
+    "R2": 0.09882447375679759,
+    "spearman": 0.4532561930521121,
+    "top20_precision": 0.5064935064935064
+   },
+   "aging only, national rates (raw, no fitting)": {
+    "MAE_pp": 5.295557985646205,
+    "MAE_pp_weighted": 4.646108493264575,
+    "R2": -0.09426874819052267,
+    "spearman": 0.4973553230976056,
+    "top20_precision": 0.5373376623376623
+   },
+   "aging + past county migration (raw Hamilton-Perry)": {
+    "MAE_pp": 3.9548046761519555,
+    "MAE_pp_weighted": 3.0952374921590016,
+    "R2": 0.27087560195822336,
+    "spearman": 0.699345074181876,
+    "top20_precision": 0.6590909090909091
+   },
+   "aging (fitted)": {
+    "MAE_pp": 4.324616411968375,
+    "MAE_pp_weighted": 3.7216519510673063,
+    "R2": 0.17463857530531968,
+    "spearman": 0.4900400890296806,
+    "top20_precision": 0.5357142857142857
+   },
+   "aging + momentum": {
+    "MAE_pp": 4.134586177926017,
+    "MAE_pp_weighted": 3.316957117848514,
+    "R2": 0.21677976944869193,
+    "spearman": 0.5327384471519888,
+    "top20_precision": 0.573051948051948
+   },
+   "aging + momentum + net migration": {
+    "MAE_pp": 3.7853346920309408,
+    "MAE_pp_weighted": 2.963474574431203,
+    "R2": 0.3378445333974459,
+    "spearman": 0.6172231705078106,
+    "top20_precision": 0.5795454545454546
+   },
+   "aging + momentum + net migration + permits": {
+    "MAE_pp": 3.5843459345589928,
+    "MAE_pp_weighted": 2.8201352886060147,
+    "R2": 0.3961137837630587,
+    "spearman": 0.6688797844876966,
+    "top20_precision": 0.6152597402597403
+   },
+   "aging + momentum + permits": {
+    "MAE_pp": 3.672368590830508,
+    "MAE_pp_weighted": 2.8478441987825565,
+    "R2": 0.363794860050788,
+    "spearman": 0.6450671614822452,
+    "top20_precision": 0.6168831168831169
+   },
+   "Hamilton-Perry + momentum + net migration + permits": {
+    "MAE_pp": 3.3132429533694583,
+    "MAE_pp_weighted": 2.4363380330676465,
+    "R2": 0.44118344153229316,
+    "spearman": 0.7162421726325758,
+    "top20_precision": 0.6444805194805194
+   },
+   "momentum + net migration + permits (no aging)": {
+    "MAE_pp": 3.9342440088891446,
+    "MAE_pp_weighted": 3.2787325612208824,
+    "R2": 0.3132008308891484,
+    "spearman": 0.5825880030368397,
+    "top20_precision": 0.5584415584415584
+   },
+   "Hamilton-Perry + fitted shift": {
+    "MAE_pp": 3.3520045683423647,
+    "MAE_pp_weighted": 2.2341785027536574,
+    "R2": 0.405711318669549,
+    "spearman": 0.6992925231016358,
+    "top20_precision": 0.6607142857142857
+   },
+   "Hamilton-Perry + fitted permits correction": {
+    "MAE_pp": 3.353089937394459,
+    "MAE_pp_weighted": 2.27000934441624,
+    "R2": 0.40462589757386,
+    "spearman": 0.7028964539179525,
+    "top20_precision": 0.663961038961039
+   },
+   "Hamilton-Perry + fitted migration correction": {
+    "MAE_pp": 3.35992683913761,
+    "MAE_pp_weighted": 2.2731125323794386,
+    "R2": 0.40426013662280813,
+    "spearman": 0.7001198131770776,
+    "top20_precision": 0.6607142857142857
+   },
+   "Hamilton-Perry + fitted permits and migration correction": {
+    "MAE_pp": 3.3585615013046586,
+    "MAE_pp_weighted": 2.2881284870275156,
+    "R2": 0.40357938840132235,
+    "spearman": 0.7025293457074462,
+    "top20_precision": 0.6655844155844156
+   }
+  }
+ },
+ "census65_2015_2020": {
+  "n_counties": 3087,
+  "held_out": "parameter-free (cohort ratios from 2010->2015 only)",
+  "results": {
+   "aging only, national rates (no fitting)": {
+    "MAE_pp": 4.477055356352235,
+    "MAE_pp_weighted": 4.470501791128518,
+    "R2": 0.39392505230705344,
+    "spearman": 0.697910565740301,
+    "top20_precision": 0.616504854368932
+   },
+   "aging + past county migration (Hamilton-Perry, no fitting)": {
+    "MAE_pp": 2.352434580184367,
+    "MAE_pp_weighted": 1.9666749623669808,
+    "R2": 0.8022145594706291,
+    "spearman": 0.887820501113175,
+    "top20_precision": 0.8187702265372169
+   },
+   "previous 5-yr 65+ growth (2010->2015)": {
+    "MAE_pp": 3.8303601162367213,
+    "MAE_pp_weighted": 2.9892544638746807,
+    "R2": 0.5482442011212063,
+    "spearman": 0.8147375229048003,
+    "top20_precision": 0.7653721682847896
+   },
+   "national average growth": {
+    "MAE_pp": 6.717446105797125,
+    "MAE_pp_weighted": 5.001818901029202,
+    "R2": -0.17007373143346105,
+    "spearman": 0.0,
+    "top20_precision": 0.2
+   },
+   "zero growth": {
+    "MAE_pp": 13.702783775934225,
+    "MAE_pp_weighted": 16.800861529149177,
+    "R2": -3.1577645636921963,
+    "spearman": 0.0,
+    "top20_precision": 0.2
+   }
+  }
+ },
+ "census_pop_2015_2020": {
+  "n_counties": 3087,
+  "held_out": "parameter-free",
+  "results": {
+   "adults 18+: Hamilton-Perry (no fitting)": {
+    "MAE_pp": 2.89977991534308,
+    "MAE_pp_weighted": 2.3725207018950925,
+    "R2": 0.38442788158627783,
+    "spearman": 0.6406662422571593,
+    "top20_precision": 0.616504854368932
+   },
+   "adults 18+: previous 5-yr growth": {
+    "MAE_pp": 2.7978686219614874,
+    "MAE_pp_weighted": 2.7409144688434424,
+    "R2": 0.36623493256006323,
+    "spearman": 0.6940645390511964,
+    "top20_precision": 0.6423948220064725
+   },
+   "adults 18+: zero growth": {
+    "MAE_pp": 4.034855442672286,
+    "MAE_pp_weighted": 4.715526826223005,
+    "R2": -0.061875473039760154,
+    "spearman": 0.0,
+    "top20_precision": 0.2
+   },
+   "previous 5-yr growth (2010->2015)": {
+    "MAE_pp": 2.9723389316710094,
+    "MAE_pp_weighted": 2.6842618038932295,
+    "R2": 0.19731010308830332,
+    "spearman": 0.6230072807026075,
+    "top20_precision": 0.6003236245954693
+   },
+   "national average growth": {
+    "MAE_pp": 4.522028623713871,
+    "MAE_pp_weighted": 3.8467697229213567,
+    "R2": -0.1757943946842675,
+    "spearman": NaN,
+    "top20_precision": 0.2001943634596696
+   },
+   "zero growth": {
+    "MAE_pp": 3.7977424569716045,
+    "MAE_pp_weighted": 4.0660817268324685,
+    "R2": -0.009905744584529419,
+    "spearman": 0.0,
+    "top20_precision": 0.2
+   }
+  }
+ },
+ "medicare_2019_2024_stale_ratios": {
+  "n_counties": 3077,
+  "held_out": "parameter-free; ratios end 4 years before the start year, as in the live forecast",
+  "results": {
+   "aging + county migration from 2010->2015 ratios (4 years stale)": {
+    "MAE_pp": 3.8501753550888913,
+    "MAE_pp_weighted": 3.884585504570065,
+    "R2": 0.3383299813631693,
+    "spearman": 0.6888236013621041,
+    "top20_precision": 0.6542207792207793
+   },
+   "previous 5-yr growth (raw)": {
+    "MAE_pp": 5.059027390997356,
+    "MAE_pp_weighted": 4.3407676895286675,
+    "R2": -0.22327092119838743,
+    "spearman": 0.6371919860889255,
+    "top20_precision": 0.6688311688311688
+   }
+  }
+ },
+ "national": {
+  "medicare_growth_2019_2024_pct": 10.522169226505484,
+  "medicare_growth_2020_2025_pct": 10.547764665771563
+ },
+ "robustness_oot": {
+  "shrinkage_k_100": {
+   "MAE_pp": 3.4391352027293105,
+   "MAE_pp_weighted": 2.553093379796919,
+   "R2": 0.37607872558336963,
+   "spearman": 0.709793744878039,
+   "top20_precision": 0.6688311688311688
+  },
+  "shrinkage_k_400": {
+   "MAE_pp": 3.538115780396017,
+   "MAE_pp_weighted": 2.5212891567911124,
+   "R2": 0.35868059539195785,
+   "spearman": 0.699345074181876,
+   "top20_precision": 0.6590909090909091
+  },
+  "shrinkage_k_1600": {
+   "MAE_pp": 3.8021958657645816,
+   "MAE_pp_weighted": 2.5136915379523534,
+   "R2": 0.2973770489468879,
+   "spearman": 0.663721996647189,
+   "top20_precision": 0.6444805194805194
+  },
+  "share_of_counties_model_closer": 0.6809616634178037,
+  "MAE_by_size": {
+   "small": {
+    "model": 4.47484568911796,
+    "baseline": 5.268009055492728
+   },
+   "medium": {
+    "model": 3.568628865116907,
+    "baseline": 4.821621356268483
+   },
+   "large": {
+    "model": 2.570872786953184,
+    "baseline": 3.580800022909081
+   }
+  }
+ }
+}

@@ -1,0 +1,419 @@
+{
+ "d_unins": {
+  "did_pp": -0.117,
+  "permutation_p": 0.9194,
+  "n_permutations": 3003
+ },
+ "d_check": {
+  "did_pp": 1.469,
+  "permutation_p": 0.016,
+  "n_permutations": 3003
+ },
+ "state_corr_unins_vs_checkup": -0.309,
+ "checkup_pp_per_uninsured_pp": -0.192,
+ "states": [
+  {
+   "StateAbbr": "AK",
+   "d_unins": -3.798,
+   "d_check": 0.987,
+   "unins19": 13.855,
+   "adults": 550637.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "AL",
+   "d_unins": -6.872,
+   "d_check": 2.156,
+   "unins19": 16.802,
+   "adults": 3977628.0,
+   "group": "never"
+  },
+  {
+   "StateAbbr": "AR",
+   "d_unins": -5.207,
+   "d_check": 0.055,
+   "unins19": 16.544,
+   "adults": 2362124.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "AZ",
+   "d_unins": -7.543,
+   "d_check": 1.555,
+   "unins19": 20.778,
+   "adults": 5848310.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "CA",
+   "d_unins": -6.939,
+   "d_check": 1.586,
+   "unins19": 17.517,
+   "adults": 30519524.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "CO",
+   "d_unins": -5.434,
+   "d_check": 3.85,
+   "unins19": 16.493,
+   "adults": 4662926.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "DC",
+   "d_unins": -5.3,
+   "d_check": -1.6,
+   "unins19": 11.8,
+   "adults": 552380.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "DE",
+   "d_unins": -6.447,
+   "d_check": 0.477,
+   "unins19": 15.419,
+   "adults": 819952.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "FL",
+   "d_unins": -9.941,
+   "d_check": 0.883,
+   "unins19": 25.812,
+   "adults": 18229883.0,
+   "group": "never"
+  },
+  {
+   "StateAbbr": "GA",
+   "d_unins": -10.331,
+   "d_check": 1.038,
+   "unins19": 23.401,
+   "adults": 8490546.0,
+   "group": "never"
+  },
+  {
+   "StateAbbr": "HI",
+   "d_unins": -6.054,
+   "d_check": -1.31,
+   "unins19": 11.638,
+   "adults": 1141525.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "IA",
+   "d_unins": -3.648,
+   "d_check": -0.404,
+   "unins19": 10.969,
+   "adults": 2476882.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "ID",
+   "d_unins": -10.293,
+   "d_check": 4.851,
+   "unins19": 20.996,
+   "adults": 1497384.0,
+   "group": "new"
+  },
+  {
+   "StateAbbr": "IL",
+   "d_unins": -7.871,
+   "d_check": 2.116,
+   "unins19": 17.765,
+   "adults": 9844167.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "IN",
+   "d_unins": -5.609,
+   "d_check": 3.089,
+   "unins19": 14.47,
+   "adults": 5274945.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "KS",
+   "d_unins": -6.9,
+   "d_check": 1.868,
+   "unins19": 16.846,
+   "adults": 2246209.0,
+   "group": "never"
+  },
+  {
+   "StateAbbr": "LA",
+   "d_unins": -7.145,
+   "d_check": 1.225,
+   "unins19": 16.047,
+   "adults": 3506600.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "MA",
+   "d_unins": -4.96,
+   "d_check": 0.919,
+   "unins19": 10.122,
+   "adults": 5659598.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "MD",
+   "d_unins": -3.467,
+   "d_check": 0.675,
+   "unins19": 12.205,
+   "adults": 4818337.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "ME",
+   "d_unins": -6.275,
+   "d_check": 3.118,
+   "unins19": 14.107,
+   "adults": 1146670.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "MI",
+   "d_unins": -5.755,
+   "d_check": 0.95,
+   "unins19": 12.61,
+   "adults": 7925350.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "MN",
+   "d_unins": -3.834,
+   "d_check": 1.633,
+   "unins19": 11.338,
+   "adults": 4436981.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "MO",
+   "d_unins": -7.742,
+   "d_check": 1.752,
+   "unins19": 16.432,
+   "adults": 4821686.0,
+   "group": "new"
+  },
+  {
+   "StateAbbr": "MS",
+   "d_unins": -9.079,
+   "d_check": 2.566,
+   "unins19": 20.58,
+   "adults": 2259864.0,
+   "group": "never"
+  },
+  {
+   "StateAbbr": "MT",
+   "d_unins": -3.095,
+   "d_check": 0.25,
+   "unins19": 12.39,
+   "adults": 897161.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "NC",
+   "d_unins": -8.02,
+   "d_check": 1.764,
+   "unins19": 18.395,
+   "adults": 8498868.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "ND",
+   "d_unins": -3.476,
+   "d_check": 3.374,
+   "unins19": 10.746,
+   "adults": 599192.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "NE",
+   "d_unins": -8.092,
+   "d_check": 4.139,
+   "unins19": 17.984,
+   "adults": 1497381.0,
+   "group": "new"
+  },
+  {
+   "StateAbbr": "NH",
+   "d_unins": -4.848,
+   "d_check": 0.693,
+   "unins19": 11.646,
+   "adults": 1150004.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "NM",
+   "d_unins": -2.079,
+   "d_check": 0.41,
+   "unins19": 17.661,
+   "adults": 1663024.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "NV",
+   "d_unins": -6.694,
+   "d_check": 3.879,
+   "unins19": 21.198,
+   "adults": 2508220.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "NY",
+   "d_unins": -7.272,
+   "d_check": 0.604,
+   "unins19": 15.207,
+   "adults": 15611308.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "OH",
+   "d_unins": -4.229,
+   "d_check": 1.587,
+   "unins19": 12.237,
+   "adults": 9207681.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "OK",
+   "d_unins": -8.372,
+   "d_check": 1.58,
+   "unins19": 19.696,
+   "adults": 3087217.0,
+   "group": "new"
+  },
+  {
+   "StateAbbr": "OR",
+   "d_unins": -6.711,
+   "d_check": 0.134,
+   "unins19": 15.21,
+   "adults": 3401528.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "RI",
+   "d_unins": -3.651,
+   "d_check": 0.532,
+   "unins19": 11.897,
+   "adults": 892124.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "SC",
+   "d_unins": -6.378,
+   "d_check": 0.797,
+   "unins19": 18.168,
+   "adults": 4229354.0,
+   "group": "never"
+  },
+  {
+   "StateAbbr": "SD",
+   "d_unins": -4.726,
+   "d_check": 1.098,
+   "unins19": 13.514,
+   "adults": 697420.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "TN",
+   "d_unins": -7.258,
+   "d_check": 0.554,
+   "unins19": 18.828,
+   "adults": 5555761.0,
+   "group": "never"
+  },
+  {
+   "StateAbbr": "TX",
+   "d_unins": -11.277,
+   "d_check": 1.401,
+   "unins19": 30.383,
+   "adults": 22942146.0,
+   "group": "never"
+  },
+  {
+   "StateAbbr": "UT",
+   "d_unins": -5.773,
+   "d_check": 2.225,
+   "unins19": 16.244,
+   "adults": 2484582.0,
+   "group": "new"
+  },
+  {
+   "StateAbbr": "VA",
+   "d_unins": -4.904,
+   "d_check": 0.311,
+   "unins19": 13.607,
+   "adults": 6834154.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "VT",
+   "d_unins": -3.512,
+   "d_check": 2.096,
+   "unins19": 9.516,
+   "adults": 532828.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "WA",
+   "d_unins": -4.864,
+   "d_check": 1.249,
+   "unins19": 13.274,
+   "adults": 6164810.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "WI",
+   "d_unins": -4.096,
+   "d_check": 1.389,
+   "unins19": 12.097,
+   "adults": 4661826.0,
+   "group": "never"
+  },
+  {
+   "StateAbbr": "WV",
+   "d_unins": -3.891,
+   "d_check": 0.048,
+   "unins19": 12.426,
+   "adults": 1417859.0,
+   "group": "earlier"
+  },
+  {
+   "StateAbbr": "WY",
+   "d_unins": -7.24,
+   "d_check": 1.753,
+   "unins19": 18.804,
+   "adults": 454508.0,
+   "group": "never"
+  }
+ ],
+ "groups": {
+  "new": [
+   "ID",
+   "UT",
+   "NE",
+   "OK",
+   "MO"
+  ],
+  "never": [
+   "AL",
+   "FL",
+   "GA",
+   "KS",
+   "MS",
+   "SC",
+   "TN",
+   "TX",
+   "WI",
+   "WY"
+  ],
+  "excluded": [
+   "VA",
+   "ME",
+   "NC",
+   "SD"
+  ]
+ }
+}

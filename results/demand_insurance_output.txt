@@ -1,0 +1,8 @@
+         d_unins  d_check
+group                    
+earlier    -5.23     1.15
+never      -7.94     1.44
+new        -8.05     2.91
+d_unins: new-expansion minus never-expanded = -0.12 pp, permutation p = 0.919 (3003 state relabelings)
+d_check: new-expansion minus never-expanded = +1.47 pp, permutation p = 0.016 (3003 state relabelings)
+state-level correlation, change in uninsured vs change in check-ups: -0.309

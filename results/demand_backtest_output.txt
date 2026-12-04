@@ -1,0 +1,108 @@
+
+A. Medicare beneficiaries growth 2019->2024, leave-states-out CV, 3077 counties
+                                                          MAE_pp  MAE_pp_weighted     R2  spearman  top20_precision
+zero growth                                                8.868           10.722 -1.624     0.000            0.200
+national average growth                                    5.490            4.085 -0.114    -0.122            0.148
+previous 5-yr growth (raw)                                 5.059            4.341 -0.223     0.637            0.669
+previous growth (fitted)                                   3.681            2.508  0.350     0.635            0.662
+previous Census 65+ growth (fitted)                        3.760            2.654  0.342     0.603            0.664
+previous Census 65+ and Medicare momentum (fitted)         3.728            2.601  0.349     0.608            0.672
+recent 2-yr momentum (fitted)                              4.408            3.481  0.153     0.517            0.557
+aging only, national rates (raw, no fitting)               5.422            5.182 -0.114     0.504            0.544
+aging + past county migration (raw Hamilton-Perry)         3.884            3.557  0.328     0.721            0.688
+aging (fitted)                                             4.276            3.873  0.196     0.495            0.537
+aging + momentum                                           4.027            3.320  0.263     0.561            0.606
+aging + momentum + net migration                           3.615            2.790  0.391     0.653            0.630
+aging + momentum + net migration + permits                 3.416            2.712  0.453     0.693            0.654
+aging + momentum + permits                                 3.541            2.828  0.418     0.663            0.640
+Hamilton-Perry + momentum + net migration + permits        3.122            2.250  0.509     0.741            0.688
+momentum + net migration + permits (no aging)              3.720            2.952  0.379     0.624            0.606
+Hamilton-Perry + fitted shift                              3.239            2.139  0.466     0.721            0.690
+Hamilton-Perry + fitted permits correction                 3.187            2.293  0.474     0.727            0.690
+Hamilton-Perry + fitted migration correction               3.180            2.248  0.477     0.727            0.688
+Hamilton-Perry + fitted permits and migration correction   3.183            2.291  0.476     0.729            0.690
+
+B. Out of time: fit on 2015->2020, predict 2020->2025 (3078 counties). Previous-5-yr rows use 2015->2020 growth.
+                                                          MAE_pp  MAE_pp_weighted     R2  spearman  top20_precision
+zero growth                                                8.686           10.741 -1.468     0.000            0.200
+national average growth                                    6.941            4.699 -0.601       NaN            0.200
+previous 5-yr growth (raw)                                 5.258            3.855 -0.299     0.593            0.617
+previous Census 65+ growth (fitted)                        4.557            3.263  0.126     0.594            0.623
+previous Census 65+ and Medicare momentum (fitted)         4.940            2.887 -0.198     0.510            0.554
+recent 2-yr momentum (fitted)                              5.407            2.851 -0.578     0.456            0.506
+aging only, national rates (raw, no fitting)               5.296            4.646 -0.094     0.497            0.537
+aging + past county migration (raw Hamilton-Perry)         3.955            3.095  0.271     0.699            0.659
+aging (fitted)                                             4.616            3.833  0.104     0.497            0.537
+aging + momentum                                           4.938            2.696 -0.302     0.504            0.547
+aging + momentum + net migration                           4.845            2.796 -0.199     0.533            0.554
+aging + momentum + net migration + permits                 4.854            3.091 -0.181     0.560            0.573
+aging + momentum + permits                                 4.892            3.106 -0.210     0.555            0.571
+Hamilton-Perry + momentum + net migration + permits        4.417            3.187  0.051     0.619            0.630
+momentum + net migration + permits (no aging)              5.338            3.351 -0.436     0.514            0.557
+Hamilton-Perry + fitted shift                              3.538            2.521  0.359     0.699            0.659
+Hamilton-Perry + fitted permits correction                 3.859            3.304  0.285     0.713            0.661
+Hamilton-Perry + fitted migration correction               3.819            3.059  0.298     0.704            0.656
+Hamilton-Perry + fitted permits and migration correction   3.861            3.308  0.285     0.713            0.664
+
+C. Medicare growth 2020->2025, leave-states-out CV, 3078 counties
+                                                          MAE_pp  MAE_pp_weighted     R2  spearman  top20_precision
+zero growth                                                8.686           10.741 -1.468     0.000            0.200
+national average growth                                    5.563            3.928 -0.139    -0.099            0.141
+previous 5-yr growth (raw)                                 5.258            3.855 -0.299     0.593            0.617
+previous growth (fitted)                                   3.885            2.813  0.284     0.592            0.615
+previous Census 65+ growth (fitted)                        3.843            2.793  0.307     0.592            0.620
+previous Census 65+ and Medicare momentum (fitted)         3.839            2.785  0.307     0.592            0.623
+recent 2-yr momentum (fitted)                              4.572            3.743  0.099     0.453            0.506
+aging only, national rates (raw, no fitting)               5.296            4.646 -0.094     0.497            0.537
+aging + past county migration (raw Hamilton-Perry)         3.955            3.095  0.271     0.699            0.659
+aging (fitted)                                             4.325            3.722  0.175     0.490            0.536
+aging + momentum                                           4.135            3.317  0.217     0.533            0.573
+aging + momentum + net migration                           3.785            2.963  0.338     0.617            0.580
+aging + momentum + net migration + permits                 3.584            2.820  0.396     0.669            0.615
+aging + momentum + permits                                 3.672            2.848  0.364     0.645            0.617
+Hamilton-Perry + momentum + net migration + permits        3.313            2.436  0.441     0.716            0.644
+momentum + net migration + permits (no aging)              3.934            3.279  0.313     0.583            0.558
+Hamilton-Perry + fitted shift                              3.352            2.234  0.406     0.699            0.661
+Hamilton-Perry + fitted permits correction                 3.353            2.270  0.405     0.703            0.664
+Hamilton-Perry + fitted migration correction               3.360            2.273  0.404     0.700            0.661
+Hamilton-Perry + fitted permits and migration correction   3.359            2.288  0.404     0.703            0.666
+
+D. Census 65+ population growth 2015->2020 (same vintage), 3087 counties
+                                                            MAE_pp  MAE_pp_weighted     R2  spearman  top20_precision
+aging only, national rates (no fitting)                      4.477            4.471  0.394     0.698            0.617
+aging + past county migration (Hamilton-Perry, no fitting)   2.352            1.967  0.802     0.888            0.819
+previous 5-yr 65+ growth (2010->2015)                        3.830            2.989  0.548     0.815            0.765
+national average growth                                      6.717            5.002 -0.170     0.000            0.200
+zero growth                                                 13.703           16.801 -3.158     0.000            0.200
+
+E. Census total population growth 2015->2020
+                                         MAE_pp  MAE_pp_weighted     R2  spearman  top20_precision
+adults 18+: Hamilton-Perry (no fitting)   2.900            2.373  0.384     0.641            0.617
+adults 18+: previous 5-yr growth          2.798            2.741  0.366     0.694            0.642
+adults 18+: zero growth                   4.035            4.716 -0.062     0.000            0.200
+previous 5-yr growth (2010->2015)         2.972            2.684  0.197     0.623            0.600
+national average growth                   4.522            3.847 -0.176       NaN            0.200
+zero growth                               3.798            4.066 -0.010     0.000            0.200
+
+F. Staleness check: 2019->2024 using cohort ratios from 2010->2015 (3077 counties)
+                                                              MAE_pp  MAE_pp_weighted     R2  spearman  top20_precision
+aging + county migration from 2010->2015 ratios (4 years ...   3.850            3.885  0.338     0.689            0.654
+previous 5-yr growth (raw)                                     5.059            4.341 -0.223     0.637            0.669
+
+Correlations with actual 2019->2024 Medicare growth:
+y            1.000
+age_nat      0.453
+age_cty      0.693
+mom          0.397
+prev5        0.599
+mig          0.457
+perm         0.575
+share5564   -0.082
+share65     -0.205
+Name: y, dtype: float64
+full-sample coefficients (aging, momentum, migration, permits): [0.457 0.059 0.3   1.578] 0.354
+
+G. Robustness (out of time, 2020->2025):
+{'shrinkage_k_100': 3.439, 'shrinkage_k_400': 3.538, 'shrinkage_k_1600': 3.802}
+share of counties where the cohort model is closer than fitted trend: 0.681
+MAE by county size: {'small': {'model': 4.47, 'baseline': 5.27}, 'medium': {'model': 3.57, 'baseline': 4.82}, 'large': {'model': 2.57, 'baseline': 3.58}}
