@@ -30,7 +30,7 @@ The page has three chapters:
 | Risk factors as a leading indicator of disease change | Fails out-of-time; not used |
 | Five-year population forecast vs real Medicare enrollment (fit 2015–2020, predict 2020–2025) | 22% less error than the best trend forecast; closer for 68% of counties |
 | Fast-food restaurants per resident | Adds nothing beyond survey risk factors (diabetes R² 0.901 → 0.899); dropped |
-| 12 more patient-growth drivers vs Medicare patient counts (air quality, industry mix, job growth, hospital closures, dialysis, overdoses, veterans) | None kept (results/factors_report.md) |
+| 12 more patient-growth drivers vs the change in Medicare patients with any office visit (air quality, industry mix, job growth, hospital closures, dialysis, overdoses, veterans) | None kept; closest was manufacturing, 1.0% less error on its own against a 2% rule. A general visit count, not by condition; source files downloaded by hand (results/factors_report.md) |
 
 ## Files
 - `site/index.html`: the dashboard. A single self-contained file that embeds the data and map shapes and loads d3 and topojson from cdnjs. Built by `python analysis/build_site.py` from `analysis/site_template.html` and `results/extra.json`.

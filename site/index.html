@@ -438,7 +438,7 @@ tr.on td:first-child{font-weight:600}
         <li><b>Total net migration.</b>Helped slightly with states held out, then made the out-of-time forecast worse (3.82 against 3.54).</li>
         <li><b>Medicaid expansion.</b>Uninsured rates fell about 8 points in expansion and non-expansion states alike (extra fall 0.12 points, p&nbsp;=&nbsp;0.92), so there is no coverage change to forecast from.</li>
         <li><b>Fast-food restaurants per resident.</b>Tested with Census business counts against county diabetes and obesity rates. It added nothing beyond the survey risk factors (diabetes, states held out: R&sup2; 0.901 without it, 0.899 with it). Results: results/fastfood_output.txt.</li>
-        <li><b>Twelve more possible drivers of patient growth.</b>Unhealthy air days, mining, manufacturing, farm and construction jobs, job growth, hospital closures in the county and next door, dialysis stations, overdose deaths and veterans. Each was tested against real Medicare patient counts for 2019&ndash;2024, after aging and migration, with whole states held out, and again on 2015&ndash;2020 where the data reach back. None was kept. Only manufacturing cleared the bar in 2019&ndash;2024 (2% less error), and it did not hold up in 2015&ndash;2020. Results: results/factors.json.</li>
+        <li><b>Twelve more possible drivers of patient growth.</b>Unhealthy air days, mining, manufacturing, farm and construction jobs, job growth, hospital closures in the county and next door, dialysis stations, overdose deaths and veterans. Each was tested against the change in Medicare patients with any office visit, 2019&ndash;2024, after aging and migration, with whole states held out, and again on 2015&ndash;2020 where the data reach back. That is a general visit count, not a count by condition, so it cannot rule out, for example, dialysis stations predicting kidney patients. None was kept. The closest, manufacturing jobs, cut error by 2.1% next to the other controls but only 1.0% on its own, below our 2% rule, and failed on 2015&ndash;2020. The source files were downloaded by hand. Results: results/factors.json.</li>
       </ul>
     </div>
   </div>
@@ -663,7 +663,7 @@ function recruitList(abbr,s,parent,opts){
   if(s==='Primary care'){el('p','note','The clinician file used for this covers specialists only, so primary care is not ranked.',parent);return;}
   const R=RS[abbr]&&RS[abbr][s];
   if(!R||!R.top||!R.top.length){el('p','note','Too few '+lc(s)+' graduates since 2005 practice in '+nm+' to rank schools.',parent);return;}
-  if(opts.lede)el('p','note','Medical schools whose '+lc(s)+' graduates practice in '+nm+' far more often than average. '+fInt(R.grads)+' graduates since 2005 practice here in all.',parent);
+  if(opts.lede)el('p','note','Medical schools whose '+lc(s)+' graduates practice in '+nm+' far more often than average. '+fInt(R.grads)+' graduates since 2005 practice here in all. This shows where graduates settle, not why: many stay near their residency or home.',parent);
   R.top.forEach(x=>{const d=el('div','rec',null,parent),t=el('div','rec-t',null,d);
     const sn=el('span',null,x.school,t);if(x.home===false)el('span','badge','Out-of-state lead',sn);el('span','num',f1(x.lift)+'×',t);
     el('div','rec-s',x.n+' of its '+x.of+' '+lc(s)+' graduates since 2005 practice in '+nm,d);});
@@ -671,7 +671,7 @@ function recruitList(abbr,s,parent,opts){
 function darkList(abbr,s,parent,limit,opts){
   opts=opts||{};const nm=ABBR[abbr]?stName(ABBR[abbr]):abbr;
   el('div','hd',opts.title||'About to go dark',parent);
-  el('p','note','Towns where all the '+people(s)+' billing Medicare finished medical school by 1986, so are likely 65 or older. Medicare-billing clinicians only.',parent);
+  el('p','note','Towns where all the '+people(s)+' billing Medicare finished medical school by 1986, so are likely 65 or older. Many doctors work past 65, so this flags a risk, not a date. Medicare-billing clinicians only.',parent);
   if(s==='Primary care'){el('p','note','Not available for primary care.',parent);return;}
   const L=(DS[abbr]&&DS[abbr][s])||[];
   if(!L.length){el('p','line','No town in '+nm+' depends only on near-retirement '+people(s)+'.',parent);return;}
