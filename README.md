@@ -7,7 +7,7 @@ Live: https://app.mwangapartners.com/hackathon/
 Smoking, high blood pressure, inactivity and lack of insurance explain about 9 in 10 of the differences between US counties in heart disease, COPD and diabetes. We turn those rates into the number of specialists each county needs, then count who is actually there, for 7 specialties in every county.
 
 - 435 counties need at least one endocrinologist and have none: 36 million adults. For psychiatry the number is 919 counties.
-- About 1 in 3 cardiologists and 1 in 4 pulmonologists and psychiatrists are likely to retire by 2031. If they aren't replaced, 344 more counties fall below half the cardiologists they need.
+- About 1 in 3 cardiologists and 1 in 4 pulmonologists and psychiatrists are likely to retire by 2031. If they aren't replaced, 361 more counties fall below half the cardiologists they need.
 
 ## How it works
 1. **Identifiers → disease.** A regression with sign constraints links 8 CDC PLACES identifiers, plus exercise access, food environment and PM2.5, to county disease rates. Age, rurality and income are controls. Validation holds out whole states.
