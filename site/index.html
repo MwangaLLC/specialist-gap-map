@@ -86,7 +86,9 @@ select:hover{border-color:#B9B3A9}
 .seg button:hover{color:var(--ink)}
 .seg button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 2px rgba(60,40,20,.08),0 0 0 1px rgba(60,40,20,.04)}
 .seg button:active,.btn:active,.rowb:active{transform:scale(.98)}
-.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:2px;font-size:13.5px;color:var(--mute);margin-left:auto;min-height:40px}
+.crumb{display:flex;flex:1 1 220px;flex-wrap:nowrap;justify-content:flex-end;align-items:center;gap:2px;font-size:13.5px;color:var(--mute);min-width:0;min-height:40px;white-space:nowrap}
+.crumb button,.crumb .sep{flex-shrink:0}
+.crumb b{min-width:0;overflow:hidden;text-overflow:ellipsis}
 .crumb button{font:inherit;color:var(--ink2);background:none;border:0;padding:6px 6px;border-radius:6px;cursor:pointer;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px;transition:background .2s var(--ease)}
 .crumb button:hover{background:var(--tray);color:var(--ink)}
 .crumb b{font-weight:500;color:var(--ink);padding:6px}
@@ -112,7 +114,12 @@ select:hover{border-color:#B9B3A9}
 .tip .num{color:#E3AE8C}
 .legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin-top:10px}
 .lt{font-size:12.5px;color:var(--mute)}
-#leg{width:100%;max-width:420px;height:auto;display:block}
+#leg{width:100%;max-width:306px;height:auto;display:block}
+.keys{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--mute)}
+.keys span{display:inline-flex;align-items:center;gap:6px}
+.keys i{display:inline-block;width:18px;height:10px;border-radius:1px}
+.keys .k0{background:#0a0a0a}
+.keys .kh{background:repeating-linear-gradient(45deg,#CFCAC2 0 1.5px,#F4F2EE 1.5px 5px)}
 #leg text{fill:var(--mute);font:11px var(--mono)}
 #leg .tk{stroke:var(--line2);stroke-width:1}
 .cap{font-size:12.5px;color:var(--mute);margin:10px 0 0;max-width:72ch}
@@ -270,7 +277,7 @@ tr.on td:first-child{font-weight:600}
   .bar select{width:100%}
   .seg{width:100%}
   .seg button{flex:1 1 0;padding:8px 6px;font-size:12.5px}
-  .crumb{margin-left:0;width:100%;min-height:0}
+  .crumb{flex-basis:100%;justify-content:flex-start;min-height:0}
   .barrow{grid-template-columns:minmax(0,118px) minmax(0,1fr) 46px;gap:10px}
   .stat-v .pc{font-size:38px}
 }
@@ -321,8 +328,8 @@ tr.on td:first-child{font-weight:600}
         <label class="fld"><span>State</span><select id="stSel"><option value="">All states</option></select></label>
         <div class="fld"><span id="segL">Time frame</span><div class="seg" id="segT" role="group" aria-labelledby="segL">
           <button id="mToday" type="button" aria-pressed="true">Today</button>
-          <button id="mNext" type="button" aria-pressed="false" aria-label="In 5 years: retirements">Retirements by 2031</button>
-          <button id="mGrow" type="button" aria-pressed="false" aria-label="Need in 5 years: patients growing and retirements" hidden>Retirements + patients growing</button>
+          <button id="mNext" type="button" aria-pressed="false">Retirements by 2031</button>
+          <button id="mGrow" type="button" aria-pressed="false" hidden>Retirements + patients growing</button>
         </div></div>
         <nav id="crumb" class="crumb" aria-label="Location"></nav>
       </div>
@@ -330,7 +337,7 @@ tr.on td:first-child{font-weight:600}
       <div class="grid">
         <div class="mapcol">
           <div class="wrap" id="wrap"><svg id="map" role="img" aria-label="Map of specialist supply as a share of estimated need"></svg><div id="tip" class="tip" hidden></div></div>
-          <div class="legend"><span class="lt">Supply as a share of estimated need (black = no Medicare-enrolled specialists)</span><svg id="leg" viewBox="0 0 420 34" aria-hidden="true"></svg></div>
+          <div class="legend"><span class="lt">Supply as a share of estimated need (black = no Medicare-enrolled specialists)</span><svg id="leg" viewBox="0 0 306 34" aria-hidden="true"></svg><div class="keys"><span><i class="k0"></i>None</span><span><i class="kh"></i>Needs less than one, or no data</span></div></div>
           <p class="cap">Need = adults with the related condition &times; the national average of specialists per patient. Supply = Medicare-enrolled clinicians. A county with none may be served by a neighbor.</p>
         </div>
         <aside id="panel" class="panel" aria-live="polite"></aside>
@@ -568,6 +575,7 @@ function showTip(ev,name,o){
   tip.textContent='';el('b',null,name,tip);
   const v=vals(o);
   if(!o||(v.c===null&&v.n===null))el('div',null,'No data',tip);
+  else if(v.c===null&&isNum(v.n)&&v.n<1){el('div',null,'Needs less than one '+lc(spec)+' specialist',tip);el('div',null,'Have '+fN(v.h)+' · need '+fN(v.n)+(mode!=='today'?' in 5 years':''),tip);}
   else{const a=el('div',null,null,tip);el('span','num',fPct(v.c),a);a.appendChild(document.createTextNode(' of '+lc(spec)+' need covered'));
     el('div',null,'Have '+fN(v.h)+' · need '+fN(v.n)+(mode!=='today'?' in 5 years':''),tip);}
   tip.hidden=false;const r=wrap.getBoundingClientRect(),tw=tip.offsetWidth,th=tip.offsetHeight;
@@ -593,7 +601,6 @@ function zoomTo(f){
   sG.selectAll('path').classed('faded',d=>d.id!==f);
   aB.attr('d',path(feat));
   setZoom(k,tx,ty);stSel.value=f;
-  if(ST[f]&&ST[f].abbr){fixSt=ST[f].abbr;renderFix();}
   renderCrumb();renderPanel();}
 function reset(){
   if(active===null&&selC===null)return;
@@ -619,17 +626,12 @@ function renderCrumb(){
 // ---------- legend ----------
 (function legend(){
   const lg=d3.select('#leg'),x0=6,x1=300,y=4,h=10,sx=d3.scaleLinear().domain([0,1]).range([x0,x1]);
-  hatch(lg.append('defs'),'nodataL');
   const N=60;
   lg.append('g').selectAll('rect').data(d3.range(N)).join('rect')
     .attr('x',i=>x0+(x1-x0)*i/N).attr('width',(x1-x0)/N+.6).attr('y',y).attr('height',h).attr('fill',i=>color((i+.5)/N));
   [[0,'0%'],[.25,'25%'],[.5,'50%'],[.75,'75%'],[1,'100%+']].forEach(([v,t],i)=>{
     lg.append('line').attr('class','tk').attr('x1',sx(v)).attr('x2',sx(v)).attr('y1',y+h).attr('y2',y+h+4);
-    lg.append('text').attr('x',sx(v)).attr('y',y+h+17).attr('text-anchor',i===0?'start':i===4?'end':'middle').text(t);});
-  lg.append('rect').attr('x',326).attr('y',y).attr('width',18).attr('height',h).attr('rx',1).attr('fill','#0a0a0a');
-  lg.append('text').attr('x',326).attr('y',y+h+17).text('None');
-  lg.append('rect').attr('x',370).attr('y',y).attr('width',18).attr('height',h).attr('rx',1).attr('fill','url(#nodataL)');
-  lg.append('text').attr('x',370).attr('y',y+h+17).text('No data');})();
+    lg.append('text').attr('x',sx(v)).attr('y',y+h+17).attr('text-anchor',i===0?'start':i===4?'end':'middle').text(t);});})();
 
 // ---------- panel pieces ----------
 function specTable(o,parent){
@@ -700,6 +702,9 @@ function renderPanel(){
   const ss=Object.keys(ST).filter(f=>sFeat[f]&&vals(ST[f]).c!==null).sort((a,b)=>vals(ST[a]).c-vals(ST[b]).c).slice(0,6);
   rankList('Lowest coverage',ss.map(f=>({label:stName(f),val:fPct(vals(ST[f]).c),go:()=>zoomTo(f)})),panel);
   el('p','line muted','Click a state, or choose one above, to see its counties, where to recruit and which towns are about to go dark.',panel);}
+const DRV_SPEC=[[/heart-disease/,'Cardiology'],[/^depression/,'Psychiatry'],[/cancer specialists/,'Hematology/Oncology']];
+function drvFits(x,s){for(const [re,k] of DRV_SPEC)if(re.test(x))return k===s;
+  const m=/of its \d+ (.+?) are likely to retire/.exec(x);return m?m[1]===people(s):true;}
 function heading(o,id,parent){
   const e=XC&&XC[id]&&typeof XC[id]==='object'?XC[id]:null;
   el('div','hd',"Where it's heading",parent);
@@ -713,8 +718,9 @@ function heading(o,id,parent){
     if(e.supply_5y&&isNum(e.supply_5y[spec]))row(spec+' specialists in 5 years',fN(e.supply_5y[spec])+(h0!==null?' (today '+fN(h0)+')':''));
     const g=vals(o,spec,'grow');if(g.c!==null)row('Need covered in 5 years',fPct(g.c));}
   if(rt!==null&&h0)row('Expected to retire by 2031',fN(rt)+' of '+fN(h0));
-  if(e&&Array.isArray(e.drivers_5y)&&e.drivers_5y.length){el('p','note','County trends behind the forecast:',parent).style.margin='12px 0 0';const ul=el('ul','note',null,parent);ul.style.paddingLeft='18px';ul.style.margin='10px 0 0';
-    e.drivers_5y.filter(x=>typeof x==='string').forEach(x=>el('li',null,x,ul));}
+  const dv=e&&Array.isArray(e.drivers_5y)?e.drivers_5y.filter(x=>typeof x==='string'&&drvFits(x,spec)):[];
+  if(dv.length){el('p','note','County trends behind the forecast:',parent).style.margin='12px 0 0';const ul=el('ul','note',null,parent);ul.style.paddingLeft='18px';ul.style.margin='10px 0 0';
+    dv.forEach(x=>el('li',null,x,ul));}
   else if(!e&&rt===null)el('p','note','No five-year estimate for this county.',parent);}
 function renderCounty(id){
   const o=CO[id],st=(o&&o.st)||id.slice(0,2);
@@ -848,7 +854,7 @@ if(XC){$('limX').hidden=false;$('srcX').hidden=false;}
   if(q&&isNum(q.counties)&&isNum(q.adults)){
     const t=$('sqTitle');t.textContent='';el('em',null,fInt(q.counties)+' counties',t);
     t.appendChild(document.createTextNode(', home to '+fBig(q.adults)+' adults, face a double squeeze in cardiology.'));
-    $('sqP').textContent='At least 15% more heart-disease and stroke patients by 2029, and at least a third of their cardiologists likely to retire by 2031. Recruiting there now gets ahead of both.';
+    $('sqP').textContent='Counties with at least 3 cardiologists today, at least 15% more heart-disease and stroke patients by 2029, and at least a third of those cardiologists likely to retire by 2031. Recruiting there now gets ahead of both.';
     const box=$('sqList');
     (Array.isArray(q.examples)?q.examples:[]).forEach(s=>{const m=/\((\d{5})\)/.exec(String(s));if(!m)return;const id=m[1],o=CO[id],e=XC&&XC[id];
       const pn=e&&e.patients_now&&e.patients_now.Cardiology,p5=e&&e.patients_5y&&e.patients_5y.Cardiology,h0=get(o,'sup','Cardiology'),r=retOf(o,'Cardiology');
@@ -862,7 +868,7 @@ const mT=$('mToday'),mN=$('mNext'),mG=$('mGrow'),fnote=$('fnote');
 if(Object.keys(GS).length)mG.hidden=false;
 if(!Object.values(CO).some(c=>c&&c.need_next)){mN.hidden=true;}
 function goMap(){const t=$('explore');if(t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'start'});t.focus({preventScroll:true});}
-function setSpec(s){if(SPECS.indexOf(s)<0)return;spec=s;fixSp=s;sel.value=s;recolor();renderPanel();renderRet();renderGrow();renderFix();}
+function setSpec(s){if(SPECS.indexOf(s)<0)return;spec=s;sel.value=s;recolor();renderPanel();renderRet();renderGrow();}
 function setMode(m){if(m==='grow'&&mG.hidden)m='next';mode=m;
   [[mT,'today'],[mN,'next'],[mG,'grow']].forEach(([b,k])=>b.setAttribute('aria-pressed',String(m===k)));
   const fn=m==='next'?(D&&typeof D.forecast_note==='string'?D.forecast_note:''):m==='grow'?('Need in 5 years: expected supply after retirements, divided by need scaled by projected patient numbers (aging and migration).'+(X&&typeof X.note==='string'?' '+X.note:'')):'';
