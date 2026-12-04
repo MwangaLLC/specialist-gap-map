@@ -1,0 +1,21 @@
+naics found: ['445110', '446110', '447110', '452319', '453991', '713940', '722410', '722511', '722513']
+counties 2957
+fast food per 10k: median 6.27
+corr fastfood vs OBESITY: -0.162
+corr fastfood vs DIABETES: -0.160
+corr fastfood vs LPA: -0.168
+corr fastfood vs CSMOKING: -0.222
+fastfood               corr obesity -0.162  diabetes -0.160
+sitdown                corr obesity -0.337  diabetes -0.252
+grocery                corr obesity -0.095  diabetes -0.075
+gyms                   corr obesity -0.417  diabetes -0.435
+pharmacy               corr obesity +0.110  diabetes +0.098
+dollar_general_merch   corr obesity +0.397  diabetes +0.464
+tobacco                corr obesity -0.041  diabetes -0.078
+bars                   corr obesity -0.092  diabetes -0.220
+gas_conv               corr obesity +0.277  diabetes +0.314
+OBESITY given ['CSMOKING', 'LPA', 'ACCESS2', 'BPHIGH'] {'survey only': np.float64(0.572), '+fastfood': np.float64(0.577), '+all stores': np.float64(0.594)}
+DIABETES given ['CSMOKING', 'LPA', 'ACCESS2', 'BPHIGH'] {'survey only': np.float64(0.901), '+fastfood': np.float64(0.899), '+all stores': np.float64(0.905)}
+DIABETES given ['CSMOKING', 'LPA', 'ACCESS2', 'BPHIGH', 'OBESITY'] {'survey only': np.float64(0.9), '+fastfood': np.float64(0.894), '+all stores': np.float64(0.904)}
+OBESITY given nothing {'+fastfood': np.float64(-0.011), '+all stores': np.float64(0.29)}
+DIABETES given nothing {'+fastfood': np.float64(-0.059), '+all stores': np.float64(0.374)}

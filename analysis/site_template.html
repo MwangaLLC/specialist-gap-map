@@ -419,7 +419,7 @@ tr.on td:first-child{font-weight:600}
     <div>
       <h3>Limits</h3>
       <p>Need uses the national average of specialists per patient, not an ideal; published targets differ. Supply counts Medicare-enrolled clinicians only, so psychiatry gaps are likely overstated because many psychiatrists opt out of Medicare. Patients cross county lines. Kentucky and Pennsylvania use 2022 data; Connecticut&rsquo;s counties changed in 2022, so it shows at state level only. Nephrology need uses diabetes as a proxy.</p>
-      <p>The Medicare-only count can miss real clinicians. Idaho has 13 endocrinologists in the Medicare file and 22 in the national provider registry. Canyon County, Idaho shows zero Medicare-enrolled endocrinologists; the registry lists one in Nampa.</p>
+      <p>The Medicare-only count can miss real clinicians. Idaho has 13 endocrinologists in the Medicare file and 22 in the national provider registry. The registry also keeps some clinicians who have stopped practicing, so the true count is likely between the two. Canyon County, Idaho shows zero Medicare-enrolled endocrinologists; the registry lists one in Nampa.</p>
       <p id="limX" hidden>Five-year population growth is for adults 18 and over. Where a specialty covers two conditions, such as heart disease and stroke, a person with both is counted twice. Counties close to the national average show no five-year drivers.</p>
       <p class="src">Sources: CDC PLACES (2019&ndash;2023 data years), County Health Rankings 2025, CMS Doctors and Clinicians National Downloadable File (November 2026), CMS Medicare Geographic Variation (2024), Census ZCTA&ndash;county relationship file<span id="srcX" hidden>, Census population estimates (Vintage 2020 and 2024), CMS Medicare Monthly Enrollment, CDC National Health Interview Survey, Census Building Permits Survey, NPI registry</span>.</p>
     </div>
@@ -437,22 +437,22 @@ tr.on td:first-child{font-weight:600}
         <li><b>Building permits.</b>Strongly tied to growth, but adding them made the out-of-time forecast worse (3.86 against 3.54 points). The migration history already carries that signal.</li>
         <li><b>Total net migration.</b>Helped slightly with states held out, then made the out-of-time forecast worse (3.82 against 3.54).</li>
         <li><b>Medicaid expansion.</b>Uninsured rates fell about 8 points in expansion and non-expansion states alike (extra fall 0.12 points, p&nbsp;=&nbsp;0.92), so there is no coverage change to forecast from.</li>
-        <li><b>Fast-food restaurants per resident.</b>Tested against county disease rates with Census business counts; not kept.</li>
+        <li><b>Fast-food restaurants per resident.</b>Tested with Census business counts against county diabetes and obesity rates. It added nothing beyond the survey risk factors (diabetes, states held out: R&sup2; 0.901 without it, 0.899 with it). Results: results/fastfood_output.txt.</li>
       </ul>
     </div>
   </div>
   <div class="sharper rv">
     <h3>What would make this sharper</h3>
-    <p class="note">With access to this data, we could predict more, and more exactly.</p>
+    <p class="note">With access to this data, the estimates would be more exact, and we could test signals public data cannot.</p>
     <dl class="sh-g">
       <div class="sh-h" aria-hidden="true"><span>Data we would want</span><span>What it would let us predict</span></div>
       <div><dt>A hospital&rsquo;s own admissions and referrals by ZIP</dt><dd>Real local demand, instead of national averages per patient.</dd></div>
-      <div><dt>Pharmacy sales by ZIP: insulin, inhalers, statins</dt><dd>Disease growth months before surveys show it.</dd></div>
+      <div><dt>Pharmacy sales by ZIP: insulin, inhalers, statins</dt><dd>A test of whether prescriptions show disease growth before surveys do.</dd></div>
       <div><dt>All-payer claims databases, such as Utah&rsquo;s</dt><dd>Disease rates from real diagnoses, not survey models.</dd></div>
-      <div><dt>The full Medicare clinician file and state licensing boards, with birth year and active status</dt><dd>Exact headcounts and retirement timing instead of graduation-year guesses, and an end to the Medicare-only undercount (Idaho endocrinology: 13 in Medicare against 22 in the registry).</dd></div>
+      <div><dt>The full Medicare clinician file and state licensing boards, with birth year and active status</dt><dd>Exact headcounts and retirement timing instead of graduation-year guesses, and an end to the Medicare-only undercount (Idaho endocrinology: 13 in Medicare against 22 in the registry, which overcounts).</dd></div>
       <div><dt>Appointment wait times</dt><dd>Actual access, not just headcount.</dd></div>
       <div><dt>Residency match and fellowship placement data</dt><dd>Who is coming, and where they go.</dd></div>
-      <div><dt>Cigarette and vape sales by ZIP</dt><dd>Lung and heart need years ahead.</dd></div>
+      <div><dt>Cigarette and vape sales by ZIP</dt><dd>A test of whether sales signal lung and heart need years ahead. Survey smoking rates did not, in our tests.</dd></div>
     </dl>
   </div>
 </section>
@@ -800,8 +800,8 @@ function renderGrow(){
     b.addEventListener('click',()=>{setSpec(x.s);setMode('grow');goMap();});});
   const top=$('growTop');top.textContent='';
   const cs=Object.keys(XC).filter(id=>CO[id]&&get(CO[id],'need',spec)!==null&&CO[id].need[spec]>=1).map(id=>{const g=vals(CO[id],spec,'grow');return {id,a:vals(CO[id],spec,'today').c,b:g.c,gap:(g.n||0)-(g.h||0)};})
-    .filter(x=>x.a!==null&&x.b!==null&&x.a>=1&&x.b<1).sort((p,q)=>q.gap-p.gap).slice(0,5);
-  rankList('Covered today, short by 2029: '+lc(spec),cs.map(x=>({label:coName(x.id)+', '+stAbbr(x.id.slice(0,2)),val:fPct(x.a)+' → '+fPct(x.b),go:()=>{setMode('grow');pickCounty(x.id);goMap();}})),top);}
+    .filter(x=>x.a!==null&&x.b!==null&&x.a>=1&&x.b<.8).sort((p,q)=>q.gap-p.gap).slice(0,5);
+  rankList('Covered today, under 80% by 2029: '+lc(spec),cs.map(x=>({label:coName(x.id)+', '+stAbbr(x.id.slice(0,2)),val:fPct(x.a)+' → '+fPct(x.b),go:()=>{setMode('grow');pickCounty(x.id);goMap();}})),top);}
 
 // ---------- chapter 3 ----------
 const fixStSel=$('fixSt'),fixSpec=$('fixSpec');
@@ -845,20 +845,23 @@ if(XC){$('limX').hidden=false;$('srcX').hidden=false;}
   const M=X&&X.meta&&typeof X.meta==='object'?X.meta:null;if(!M)return;
   const w=M.where_growth_lands&&M.where_growth_lands.Cardiology;
   if(w&&isNum(w.added_patients)&&isNum(w.share_in_counties_adequate_today)&&isNum(w.top100_share)){
-    $('h-heading').textContent='Tomorrow’s shortage map is not today’s';
-    $('headingP').textContent='By 2029 the US should have about '+fBig(w.added_patients)+' more adults with heart disease or stroke, from people aging and moving, at today’s disease rates. '
-      +fPct(w.share_in_counties_adequate_today)+' of them live in counties that have enough cardiologists today, and '+fPct(w.top100_share)+' in just 100 counties.'
+    const below=m=>Object.values(CO).filter(c=>{if(!c)return false;const n=get(c,'need','Cardiology');if(n===null||n<1)return false;const v=vals(c,'Cardiology',m).c;return v!==null&&v<.5;}).length;
+    const b0=below('today'),b1=below('next'),b2=below('grow');
+    $('h-heading').textContent='Retirements deepen today’s gaps. Patient growth lands somewhere else.';
+    $('headingP').textContent='In cardiology, counties with less than half the cardiologists they need go from '+fInt(b0)+' today to '+fInt(b1)+' if likely retirees are not replaced, and to '+fInt(b2)+' once patient growth is added. Retirements do most of the damage, and they hit counties that are already short. '
+      +'Growth lands elsewhere: of about '+fBig(w.added_patients)+' more heart-disease and stroke cases by 2029 (someone with both counts twice), '
+      +fPct(w.share_in_counties_adequate_today)+' are in counties with enough cardiologists today, and '+fPct(w.top100_share)+' in just 100 counties.'
       +(isNum(w.corr_growth_vs_coverage_today)?' How fast a county’s patients grow has almost no link to how well covered it is today (correlation '+d3.format('.2f')(w.corr_growth_vs_coverage_today)+').':'');
     $('known').hidden=false;}
   const q=M.double_squeeze&&M.double_squeeze.Cardiology;
   if(q&&isNum(q.counties)&&isNum(q.adults)){
     const t=$('sqTitle');t.textContent='';el('em',null,fInt(q.counties)+' counties',t);
     t.appendChild(document.createTextNode(', home to '+fBig(q.adults)+' adults, face a double squeeze in cardiology.'));
-    $('sqP').textContent='Counties with at least 3 cardiologists today, at least 15% more heart-disease and stroke patients by 2029, and at least a third of those cardiologists likely to retire by 2031. Recruiting there now gets ahead of both.';
+    $('sqP').textContent='Counties with at least 3 cardiologists today, at least 15% more heart-disease and stroke cases by 2029, and at least a third of those cardiologists likely to retire by 2031. The patient growth comes from the tested forecast; the retirements are estimates from graduation year. If both hold, these are the first places to plan recruiting.';
     const box=$('sqList');
     (Array.isArray(q.examples)?q.examples:[]).forEach(s=>{const m=/\((\d{5})\)/.exec(String(s));if(!m)return;const id=m[1],o=CO[id],e=XC&&XC[id];
       const pn=e&&e.patients_now&&e.patients_now.Cardiology,p5=e&&e.patients_5y&&e.patients_5y.Cardiology,h0=get(o,'sup','Cardiology'),r=retOf(o,'Cardiology');
-      const bits=[];if(isNum(pn)&&isNum(p5)&&pn>0)bits.push(fChg((p5/pn-1)*100)+' patients');if(h0&&r!==null)bits.push(fPct(r/h0)+' retiring');
+      const bits=[];if(isNum(pn)&&isNum(p5)&&pn>0)bits.push(fChg((p5/pn-1)*100)+' patients');if(h0&&r!==null)bits.push('about '+fInt(Math.round(r))+' of '+fInt(Math.round(h0))+' retiring');
       const b=el('button','rowb',null,box);b.type='button';el('span',null,coName(id)+', '+stAbbr(id.slice(0,2)),b);el('span','x',bits.join(' · '),b);
       b.addEventListener('click',()=>{setSpec('Cardiology');setMode('grow');pickCounty(id);goMap();});});
     $('squeeze').hidden=false;}})();
