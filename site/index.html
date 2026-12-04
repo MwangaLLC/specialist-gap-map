@@ -694,7 +694,9 @@ function renderPanel(){
     if(ids.length){const lab=el('label',null,null,panel),hd=el('div','hd',null,lab);hd.textContent='Pick a county';
       const s=el('select','sel-co',null,lab);el('option',null,'Choose one of '+ids.length,s).value='';
       ids.forEach(id=>{const op=el('option',null,coName(id),s);op.value=id;});s.addEventListener('change',()=>{if(s.value)pickCounty(s.value);});}
-    if(o&&o.abbr){recruitList(o.abbr,spec,panel);darkList(o.abbr,spec,panel,5);}
+    if(o&&o.abbr){recruitList(o.abbr,spec,panel);darkList(o.abbr,spec,panel,5);
+      if(RS[o.abbr]||DS[o.abbr]){const ab=o.abbr,b=el('button','rowb',null,panel);b.type='button';el('span',null,'Full lists for '+stName(active)+' in How to fix it',b);el('span','x','↓',b);
+        b.addEventListener('click',()=>{fixSt=ab;fixSp=spec;renderFix();const f=$('fix');if(f.scrollIntoView)f.scrollIntoView({behavior:'smooth',block:'start'});});}}
     if(o){el('div','hd','All specialties',panel);specTable(o,panel);}
     return;}
   el('h3',null,'United States',panel);
@@ -842,6 +844,7 @@ else if(X&&X.validation&&typeof X.validation==='object'){
 if(XC){$('limX').hidden=false;$('srcX').hidden=false;}
 
 // ---------- chapter 2 lead (EXTRA) ----------
+let SQ=null, sqSp=SPECS.indexOf('Cardiology')>=0?'Cardiology':spec;
 (function(){
   const M=X&&X.meta&&typeof X.meta==='object'?X.meta:null;if(!M)return;
   const w=M.where_growth_lands&&M.where_growth_lands.Cardiology;
@@ -854,25 +857,28 @@ if(XC){$('limX').hidden=false;$('srcX').hidden=false;}
       +fPct(w.share_in_counties_adequate_today)+' are in counties with enough cardiologists today, and '+fPct(w.top100_share)+' in just 100 counties.'
       +(isNum(w.corr_growth_vs_coverage_today)?' How fast a county’s patients grow has almost no link to how well covered it is today (correlation '+d3.format('.2f')(w.corr_growth_vs_coverage_today)+').':'');
     $('known').hidden=false;}
-  const q=M.double_squeeze&&M.double_squeeze.Cardiology;
-  if(q&&isNum(q.counties)&&isNum(q.adults)){
-    const t=$('sqTitle');t.textContent='';el('em',null,fInt(q.counties)+' counties',t);
-    t.appendChild(document.createTextNode(', home to '+fBig(q.adults)+' adults, face a double squeeze in cardiology.'));
-    $('sqP').textContent='Counties with at least 3 cardiologists today, at least 15% more heart-disease and stroke cases by 2029, and at least a third of those cardiologists likely to retire by 2031. The patient growth comes from the tested forecast; the retirements are estimates from graduation year. If both hold, these are the first places to plan recruiting.';
-    const box=$('sqList');
-    (Array.isArray(q.examples)?q.examples:[]).forEach(s=>{const m=/\((\d{5})\)/.exec(String(s));if(!m)return;const id=m[1],o=CO[id],e=XC&&XC[id];
-      const pn=e&&e.patients_now&&e.patients_now.Cardiology,p5=e&&e.patients_5y&&e.patients_5y.Cardiology,h0=get(o,'sup','Cardiology'),r=retOf(o,'Cardiology');
-      const bits=[];if(isNum(pn)&&isNum(p5)&&pn>0)bits.push(fChg((p5/pn-1)*100)+' patients');if(h0&&r!==null)bits.push('about '+fInt(Math.round(r))+' of '+fInt(Math.round(h0))+' retiring');
-      const b=el('button','rowb',null,box);b.type='button';el('span',null,coName(id)+', '+stAbbr(id.slice(0,2)),b);el('span','x',bits.join(' · '),b);
-      b.addEventListener('click',()=>{setSpec('Cardiology');setMode('grow');pickCounty(id);goMap();});});
-    $('squeeze').hidden=false;}})();
+  SQ=M.double_squeeze&&typeof M.double_squeeze==='object'?M.double_squeeze:null;
+  renderSqueeze();})();
+function renderSqueeze(){
+  const spec=sqSp,q=SQ&&SQ[spec];
+  if(!q||!isNum(q.counties)||!isNum(q.adults)||!q.counties){$('squeeze').hidden=true;return;}
+  const t=$('sqTitle');t.textContent='';el('em',null,fInt(q.counties)+(q.counties===1?' county':' counties'),t);
+  t.appendChild(document.createTextNode(', home to '+fBig(q.adults)+' adults, face a double squeeze in '+lc(spec)+'.'));
+  $('sqP').textContent='Counties with at least 3 '+people(spec)+' today, at least 15% more patients who need them by 2029, and at least a third of those '+people(spec)+' likely to retire by 2031. The patient growth comes from the tested forecast; the retirements are estimates from graduation year. If both hold, these are the first places to plan recruiting. Change the specialty on the map to see others.';
+  const box=$('sqList');box.textContent='';
+  (Array.isArray(q.examples)?q.examples:[]).forEach(s=>{const m=/\((\d{5})\)/.exec(String(s));if(!m)return;const id=m[1],o=CO[id],e=XC&&XC[id];
+    const pn=e&&e.patients_now&&e.patients_now[spec],p5=e&&e.patients_5y&&e.patients_5y[spec],h0=get(o,'sup',spec),r=retOf(o,spec);
+    const bits=[];if(isNum(pn)&&isNum(p5)&&pn>0)bits.push(fChg((p5/pn-1)*100)+' patients');if(h0&&r!==null)bits.push('about '+fInt(Math.round(r))+' of '+fInt(Math.round(h0))+' retiring');
+    const b=el('button','rowb',null,box);b.type='button';el('span',null,coName(id)+', '+stAbbr(id.slice(0,2)),b);el('span','x',bits.join(' · '),b);
+    const sp=spec;b.addEventListener('click',()=>{setSpec(sp);setMode('grow');pickCounty(id);goMap();});});
+  $('squeeze').hidden=false;}
 
 // ---------- controls ----------
 const mT=$('mToday'),mN=$('mNext'),mG=$('mGrow'),fnote=$('fnote');
 if(Object.keys(GS).length)mG.hidden=false;
 if(!Object.values(CO).some(c=>c&&c.need_next)){mN.hidden=true;}
 function goMap(){const t=$('explore');if(t.scrollIntoView)t.scrollIntoView({behavior:'smooth',block:'start'});t.focus({preventScroll:true});}
-function setSpec(s){if(SPECS.indexOf(s)<0)return;spec=s;sel.value=s;recolor();renderPanel();renderRet();renderGrow();}
+function setSpec(s){if(SPECS.indexOf(s)<0)return;spec=s;sqSp=s;sel.value=s;recolor();renderPanel();renderRet();renderGrow();renderSqueeze();}
 function setMode(m){if(m==='grow'&&mG.hidden)m='next';mode=m;
   [[mT,'today'],[mN,'next'],[mG,'grow']].forEach(([b,k])=>b.setAttribute('aria-pressed',String(m===k)));
   const fn=m==='next'?(D&&typeof D.forecast_note==='string'?D.forecast_note:''):m==='grow'?('Need in 5 years: expected supply after retirements, divided by need scaled by projected patient numbers (aging and migration).'+(X&&typeof X.note==='string'?' '+X.note:'')):'';
